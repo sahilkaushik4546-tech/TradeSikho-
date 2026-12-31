@@ -1,37 +1,38 @@
 const SUPPORTED_SYMBOLS = {
-  '^NSEI': { name: 'Nifty 50', minPrice: 22500, maxPrice: 24200, avgVolume: 280000 },
-  '^NSEBANK': { name: 'Bank Nifty', minPrice: 48000, maxPrice: 52500, avgVolume: 190000 },
-  'RELIANCE.NS': { name: 'Reliance Industries', minPrice: 1280, maxPrice: 1380, avgVolume: 6500000 },
-  'TCS.NS': { name: 'Tata Consultancy Services', minPrice: 3900, maxPrice: 4200, avgVolume: 2200000 },
-  'HDFCBANK.NS': { name: 'HDFC Bank', minPrice: 1650, maxPrice: 1780, avgVolume: 12000000 },
-  'INFY.NS': { name: 'Infosys', minPrice: 1750, maxPrice: 1950, avgVolume: 6000000 },
-  'ICICIBANK.NS': { name: 'ICICI Bank', minPrice: 1220, maxPrice: 1340, avgVolume: 9500000 },
-  'SBIN.NS': { name: 'State Bank of India', minPrice: 780, maxPrice: 870, avgVolume: 14000000 },
-  'TATAMOTORS.NS': { name: 'Tata Motors', minPrice: 740, maxPrice: 920, avgVolume: 11000000 },
-  'BAJFINANCE.NS': { name: 'Bajaj Finance', minPrice: 6600, maxPrice: 7400, avgVolume: 1100000 },
-  'BHARTIARTL.NS': { name: 'Bharti Airtel', minPrice: 1550, maxPrice: 1720, avgVolume: 5500000 },
-  'ITC.NS': { name: 'ITC', minPrice: 460, maxPrice: 515, avgVolume: 15000000 },
-  'LT.NS': { name: 'Larsen & Toubro', minPrice: 3450, maxPrice: 3800, avgVolume: 2100000 },
-  'AXISBANK.NS': { name: 'Axis Bank', minPrice: 1120, maxPrice: 1240, avgVolume: 8200000 },
-  'KOTAKBANK.NS': { name: 'Kotak Mahindra Bank', minPrice: 1720, maxPrice: 1880, avgVolume: 4800000 },
-  'HINDUNILVR.NS': { name: 'Hindustan Unilever', minPrice: 2350, maxPrice: 2650, avgVolume: 1800000 },
-  'MARUTI.NS': { name: 'Maruti Suzuki', minPrice: 11200, maxPrice: 12600, avgVolume: 450000 },
-  'SUNPHARMA.NS': { name: 'Sun Pharma', minPrice: 1760, maxPrice: 1940, avgVolume: 2400000 },
-  'TITAN.NS': { name: 'Titan Company', minPrice: 3200, maxPrice: 3580, avgVolume: 1300000 },
-  'WIPRO.NS': { name: 'Wipro', minPrice: 280, maxPrice: 325, avgVolume: 7500000 },
-  'ADANIENT.NS': { name: 'Adani Enterprises', minPrice: 2400, maxPrice: 2950, avgVolume: 2600000 },
-  'TATASTEEL.NS': { name: 'Tata Steel', minPrice: 138, maxPrice: 165, avgVolume: 28000000 },
+  '^NSEI': { name: 'Nifty 50' },
+  '^NSEBANK': { name: 'Bank Nifty' },
+  'RELIANCE.NS': { name: 'Reliance Industries' },
+  'TCS.NS': { name: 'Tata Consultancy Services' },
+  'HDFCBANK.NS': { name: 'HDFC Bank' },
+  'INFY.NS': { name: 'Infosys' },
+  'ICICIBANK.NS': { name: 'ICICI Bank' },
+  'SBIN.NS': { name: 'State Bank of India' },
+  'TATAMOTORS.NS': { name: 'Tata Motors' },
+  'BAJFINANCE.NS': { name: 'Bajaj Finance' },
+  'BHARTIARTL.NS': { name: 'Bharti Airtel' },
+  'ITC.NS': { name: 'ITC' },
+  'LT.NS': { name: 'Larsen & Toubro' },
+  'AXISBANK.NS': { name: 'Axis Bank' },
+  'KOTAKBANK.NS': { name: 'Kotak Mahindra Bank' },
+  'HINDUNILVR.NS': { name: 'Hindustan Unilever' },
+  'MARUTI.NS': { name: 'Maruti Suzuki' },
+  'SUNPHARMA.NS': { name: 'Sun Pharma' },
+  'TITAN.NS': { name: 'Titan Company' },
+  'WIPRO.NS': { name: 'Wipro' },
+  'ADANIENT.NS': { name: 'Adani Enterprises' },
+  'TATASTEEL.NS': { name: 'Tata Steel' },
 };
 
 const INTERVAL_CONFIG = {
-  '1d': { lookbackDays: 365, stepSeconds: 86400, volScale: 0.011 },
-  '1h': { lookbackDays: 60, stepSeconds: 3600, volScale: 0.005 },
-  '15m': { lookbackDays: 30, stepSeconds: 900, volScale: 0.0028 },
+  '1d': { lookbackDays: 730, stepSeconds: 86400 },
+  '1h': { lookbackDays: 120, stepSeconds: 3600 },
+  '15m': { lookbackDays: 55, stepSeconds: 900 },
 };
 
-const INITIAL_CANDLES = 50;
-const HIDDEN_CANDLES = 15;
-const WINDOW_SIZE = INITIAL_CANDLES + HIDDEN_CANDLES;
+const LATEST_COUNT = 100;
+const REPLAY_INITIAL_COUNT = 50;
+const REPLAY_FUTURE_COUNT = 150;
+const REPLAY_WINDOW_SIZE = REPLAY_INITIAL_COUNT + REPLAY_FUTURE_COUNT; // 200 real candles
 const CHART_CACHE_TTL_MS = 15 * 60 * 1000;
 const chartCache = new Map();
 
@@ -47,7 +48,7 @@ function getYahooClient() {
   return YahooFinance;
 }
 
-async function fetchYahooCandles(symbol, interval) {
+async function fetchYahooCandles(symbol, interval, minRequired) {
   const cfg = INTERVAL_CONFIG[interval];
   const period2 = new Date();
   const period1 = new Date(period2.getTime() - cfg.lookbackDays * 86400 * 1000);
@@ -79,70 +80,13 @@ async function fetchYahooCandles(symbol, interval) {
       volume: q.volume || 0,
     }));
 
-  if (valid.length < WINDOW_SIZE) {
-    throw new Error(`Insufficient Yahoo Finance candles (${valid.length}) for ${symbol} (${interval})`);
+  if (valid.length < minRequired) {
+    throw new Error(
+      `Insufficient real Yahoo Finance candles (${valid.length}/${minRequired}) for ${symbol} (${interval}).`
+    );
   }
 
   return valid;
-}
-
-/**
- * Generates a realistic, symbol-specific 65-candle OHLCV fallback using real market patterns
- * (uptrend pullback, resistance breakout, double bottom, or support bounce).
- */
-function generateSmartFallbackCandles(symbol, interval) {
-  const meta = SUPPORTED_SYMBOLS[symbol] || SUPPORTED_SYMBOLS['RELIANCE.NS'];
-  const cfg = INTERVAL_CONFIG[interval] || INTERVAL_CONFIG['1d'];
-  const patterns = ['uptrend_pullback', 'resistance_breakout', 'double_bottom', 'support_bounce'];
-  const pattern = patterns[Math.floor(Math.random() * patterns.length)];
-
-  const midPrice = meta.minPrice + Math.random() * (meta.maxPrice - meta.minPrice);
-  const stepSize = midPrice * cfg.volScale;
-  const startUnix = Math.floor(Date.now() / 1000) - WINDOW_SIZE * cfg.stepSeconds;
-
-  let price = midPrice;
-  const candles = [];
-
-  for (let i = 0; i < WINDOW_SIZE; i++) {
-    let bias = 0;
-
-    if (pattern === 'uptrend_pullback') {
-      bias = i < 32 ? 0.35 : i < 46 ? -0.42 : 0.48;
-    } else if (pattern === 'resistance_breakout') {
-      bias = i < 45 ? (Math.sin(i * 0.45) * 0.25) : 0.55;
-    } else if (pattern === 'double_bottom') {
-      if (i < 16) bias = -0.45;
-      else if (i < 26) bias = 0.35;
-      else if (i < 38) bias = -0.35;
-      else bias = 0.48;
-    } else {
-      bias = i < 24 ? -0.35 : i < 36 ? 0.05 : 0.4;
-    }
-
-    const noise = (Math.random() - 0.48) * 1.4;
-    const change = (bias + noise) * stepSize;
-
-    const open = Number(price.toFixed(2));
-    const close = Number(Math.max(meta.minPrice * 0.85, open + change).toFixed(2));
-    const upperWick = Math.random() * stepSize * 0.7;
-    const lowerWick = Math.random() * stepSize * 0.7;
-    const high = Number((Math.max(open, close) + upperWick).toFixed(2));
-    const low = Number(Math.max(1, Math.min(open, close) - lowerWick).toFixed(2));
-    const volume = Math.round(meta.avgVolume * (0.65 + Math.random() * 0.85));
-
-    candles.push({
-      time: startUnix + i * cfg.stepSeconds,
-      open,
-      high,
-      low,
-      close,
-      volume,
-    });
-
-    price = close;
-  }
-
-  return { candles, pattern };
 }
 
 function formatIsoDate(unixSeconds) {
@@ -162,9 +106,11 @@ function maskCandles(candles, stepSeconds) {
 }
 
 /**
- * Fetches a 65-candle historical scenario (50 initial + 15 hidden) for an NSE symbol.
+ * Fetches 100% real historical candles from Yahoo Finance (15-min RAM cached):
+ * - mode='latest': most recent 100 real candles with exact timestamps, futureCandles: []
+ * - mode='replay': random 200-candle real window (50 initialCandles + 150 futureCandles)
  */
-async function getChartScenario({ symbol, interval = '1d', blind = true } = {}) {
+async function getChartScenario({ symbol, interval = '1d', mode = 'replay', blind } = {}) {
   const symbolKeys = Object.keys(SUPPORTED_SYMBOLS);
   const chosenSymbol =
     symbol && SUPPORTED_SYMBOLS[symbol]
@@ -172,29 +118,22 @@ async function getChartScenario({ symbol, interval = '1d', blind = true } = {}) 
       : symbolKeys[Math.floor(Math.random() * symbolKeys.length)];
 
   const chosenInterval = INTERVAL_CONFIG[interval] ? interval : '1d';
+  const chosenMode = mode === 'latest' ? 'latest' : 'replay';
+  const isBlind = blind !== undefined ? Boolean(blind) : chosenMode === 'replay';
   const stepSeconds = INTERVAL_CONFIG[chosenInterval].stepSeconds;
   const meta = SUPPORTED_SYMBOLS[chosenSymbol];
+  const minRequired = chosenMode === 'latest' ? LATEST_COUNT : REPLAY_WINDOW_SIZE;
 
+  const cacheKey = `${chosenSymbol}:${chosenInterval}:${chosenMode}`;
+  const cached = chartCache.get(cacheKey);
   let allCandles;
   let source = 'yahoo-finance';
-  let fallbackPattern = null;
-  const cacheKey = `${chosenSymbol}:${chosenInterval}`;
-  const cached = chartCache.get(cacheKey);
 
   if (cached && Date.now() - cached.cachedAt < CHART_CACHE_TTL_MS) {
     allCandles = cached.candles;
-    source = `${cached.source}-cached`;
-    fallbackPattern = cached.fallbackPattern;
+    source = 'yahoo-finance-cached';
   } else {
-    try {
-      allCandles = await fetchYahooCandles(chosenSymbol, chosenInterval);
-    } catch (error) {
-      console.warn(`Yahoo Finance fallback triggered for ${chosenSymbol} (${chosenInterval}): ${error.message}`);
-      source = 'smart-fallback';
-      const fb = generateSmartFallbackCandles(chosenSymbol, chosenInterval);
-      allCandles = fb.candles;
-      fallbackPattern = fb.pattern;
-    }
+    allCandles = await fetchYahooCandles(chosenSymbol, chosenInterval, minRequired);
 
     if (chartCache.size >= 100) {
       const oldestKey = chartCache.keys().next().value;
@@ -202,16 +141,25 @@ async function getChartScenario({ symbol, interval = '1d', blind = true } = {}) 
     }
     chartCache.set(cacheKey, {
       candles: allCandles,
-      source,
-      fallbackPattern,
       cachedAt: Date.now(),
     });
   }
 
-  const maxStart = Math.max(0, allCandles.length - WINDOW_SIZE);
-  const startIdx = maxStart > 0 ? Math.floor(Math.random() * (maxStart + 1)) : 0;
-  const windowCandles = allCandles.slice(startIdx, startIdx + WINDOW_SIZE);
+  let initialReal;
+  let futureReal;
 
+  if (chosenMode === 'latest') {
+    initialReal = allCandles.slice(-LATEST_COUNT);
+    futureReal = [];
+  } else {
+    const maxStart = Math.max(0, allCandles.length - REPLAY_WINDOW_SIZE);
+    const startIdx = maxStart > 0 ? Math.floor(Math.random() * (maxStart + 1)) : 0;
+    const windowCandles = allCandles.slice(startIdx, startIdx + REPLAY_WINDOW_SIZE);
+    initialReal = windowCandles.slice(0, REPLAY_INITIAL_COUNT);
+    futureReal = windowCandles.slice(REPLAY_INITIAL_COUNT, REPLAY_WINDOW_SIZE);
+  }
+
+  const combinedReal = [...initialReal, ...futureReal];
   const stockLabel = `${chosenSymbol} • ${chosenInterval}`;
   const fullDisplayName = `${meta.name} (${chosenSymbol}) • ${chosenInterval}`;
 
@@ -221,22 +169,34 @@ async function getChartScenario({ symbol, interval = '1d', blind = true } = {}) 
     displayName: fullDisplayName,
     label: stockLabel,
     interval: chosenInterval,
-    startDate: formatIsoDate(windowCandles[0].time),
-    endDate: formatIsoDate(windowCandles[windowCandles.length - 1].time),
+    mode: chosenMode,
+    startDate: formatIsoDate(combinedReal[0].time),
+    endDate: formatIsoDate(combinedReal[combinedReal.length - 1].time),
     source,
-    ...(fallbackPattern ? { pattern: fallbackPattern } : {}),
   };
 
-  const outputCandles = blind ? maskCandles(windowCandles, stepSeconds) : windowCandles;
+  let initialCandles = initialReal;
+  let futureCandles = futureReal;
+
+  if (isBlind && chosenMode === 'replay') {
+    const masked = maskCandles(combinedReal, stepSeconds);
+    initialCandles = masked.slice(0, REPLAY_INITIAL_COUNT);
+    futureCandles = masked.slice(REPLAY_INITIAL_COUNT, REPLAY_WINDOW_SIZE);
+  }
 
   return {
-    blind: Boolean(blind),
-    symbol: blind ? 'BLIND_CHART' : chosenSymbol,
-    displayName: blind ? `Hidden NSE Stock • ${chosenInterval}` : fullDisplayName,
-    label: blind ? `BLIND • ${chosenInterval}` : stockLabel,
+    mode: chosenMode,
+    blind: isBlind && chosenMode === 'replay',
+    symbol: isBlind && chosenMode === 'replay' ? 'BLIND_CHART' : chosenSymbol,
+    displayName:
+      isBlind && chosenMode === 'replay'
+        ? `Hidden NSE Stock • ${chosenInterval}`
+        : fullDisplayName,
+    label: isBlind && chosenMode === 'replay' ? `BLIND • ${chosenInterval}` : stockLabel,
     interval: chosenInterval,
-    initialCandles: outputCandles.slice(0, INITIAL_CANDLES),
-    hiddenCandles: outputCandles.slice(INITIAL_CANDLES, WINDOW_SIZE),
+    initialCandles,
+    futureCandles,
+    hiddenCandles: futureCandles,
     reveal,
   };
 }
