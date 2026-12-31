@@ -23,6 +23,31 @@ const SUPPORTED_SYMBOLS = {
   'TATASTEEL.NS': { name: 'Tata Steel' },
 };
 
+const BLIND_RANDOM_SYMBOLS = [
+  '^NSEI',
+  '^NSEBANK',
+  'RELIANCE.NS',
+  'TCS.NS',
+  'HDFCBANK.NS',
+  'INFY.NS',
+  'ICICIBANK.NS',
+  'SBIN.NS',
+  'TATAMOTORS.NS',
+  'BAJFINANCE.NS',
+];
+
+function isBlindOrRandomSymbol(symbol) {
+  if (symbol === undefined || symbol === null) return true;
+  const normalized = String(symbol).trim().toUpperCase();
+  return (
+    !normalized ||
+    normalized === 'BLIND' ||
+    normalized === 'RANDOM' ||
+    normalized === 'UNDEFINED' ||
+    normalized === 'NULL'
+  );
+}
+
 const INTERVAL_CONFIG = {
   '1d': { lookbackDays: 730, stepSeconds: 86400 },
   '1h': { lookbackDays: 120, stepSeconds: 3600 },
@@ -111,15 +136,17 @@ function maskCandles(candles, stepSeconds) {
  * - mode='replay': random 200-candle real window (50 initialCandles + 150 futureCandles)
  */
 async function getChartScenario({ symbol, interval = '1d', mode = 'replay', blind } = {}) {
-  const symbolKeys = Object.keys(SUPPORTED_SYMBOLS);
+  const isRandomRequest = isBlindOrRandomSymbol(symbol);
+  const normalizedSymbol = !isRandomRequest ? String(symbol).trim().toUpperCase() : '';
   const chosenSymbol =
-    symbol && SUPPORTED_SYMBOLS[symbol]
-      ? symbol
-      : symbolKeys[Math.floor(Math.random() * symbolKeys.length)];
+    !isRandomRequest && SUPPORTED_SYMBOLS[normalizedSymbol]
+      ? normalizedSymbol
+      : BLIND_RANDOM_SYMBOLS[Math.floor(Math.random() * BLIND_RANDOM_SYMBOLS.length)];
 
   const chosenInterval = INTERVAL_CONFIG[interval] ? interval : '1d';
   const chosenMode = mode === 'latest' ? 'latest' : 'replay';
-  const isBlind = blind !== undefined ? Boolean(blind) : chosenMode === 'replay';
+  const isBlind =
+    blind !== undefined ? Boolean(blind) : isRandomRequest || chosenMode === 'replay';
   const stepSeconds = INTERVAL_CONFIG[chosenInterval].stepSeconds;
   const meta = SUPPORTED_SYMBOLS[chosenSymbol];
   const minRequired = chosenMode === 'latest' ? LATEST_COUNT : REPLAY_WINDOW_SIZE;
@@ -203,6 +230,8 @@ async function getChartScenario({ symbol, interval = '1d', mode = 'replay', blin
 
 module.exports = {
   SUPPORTED_SYMBOLS,
+  BLIND_RANDOM_SYMBOLS,
   INTERVAL_CONFIG,
+  isBlindOrRandomSymbol,
   getChartScenario,
 };
