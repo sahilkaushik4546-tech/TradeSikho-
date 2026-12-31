@@ -170,6 +170,7 @@
       displayName: 'Blind Real Scenario 🎲',
       period: '',
       timeframe: '15m',
+      mode: 'latest',
       isBlind: true,
       isReal: false,
     },
@@ -200,7 +201,10 @@
     chartPatternBadge: document.getElementById('chart-pattern-badge'),
     stockSelector: document.getElementById('stock-selector'),
     timeframeSelector: document.getElementById('timeframe-selector'),
+    modeSelector: document.getElementById('mode-selector'),
     loadRealChartBtn: document.getElementById('load-real-chart-btn'),
+    sessionEndBanner: document.getElementById('session-end-banner'),
+    sessionEndBannerText: document.getElementById('session-end-banner-text'),
     currentPriceDisplay: document.getElementById('current-price-display'),
     candleCountDisplay: document.getElementById('candle-count-display'),
 
@@ -299,60 +303,8 @@
   }
 
   // =========================================================================
-  // 4. REALISTIC DUMMY CANDLE GENERATOR (50 VISIBLE + 5 FUTURE)
+  // 4. CHART INDICATORS & REAL VOLUME HELPERS (ZERO SYNTHETIC CANDLES)
   // =========================================================================
-  const SIM_BASE_PRICES = {
-    '^NSEI': 24200,
-    '^NSEBANK': 51500,
-    'RELIANCE.NS': 2950,
-    'TCS.NS': 4100,
-    'HDFCBANK.NS': 1720,
-    'INFY.NS': 1860,
-    'ICICIBANK.NS': 1290,
-    'SBIN.NS': 820,
-    'TATAMOTORS.NS': 940,
-    'BAJFINANCE.NS': 7100,
-    'BHARTIARTL.NS': 1640,
-    'ITC.NS': 495,
-    'LT.NS': 3650,
-    'AXISBANK.NS': 1180,
-    'KOTAKBANK.NS': 1790,
-    'HINDUNILVR.NS': 2540,
-    'MARUTI.NS': 12400,
-    'SUNPHARMA.NS': 1850,
-    'TITAN.NS': 3450,
-    'WIPRO.NS': 560,
-    'ADANIENT.NS': 2980,
-    'TATASTEEL.NS': 152,
-  };
-
-  function generateRealisticCandles(totalCount = 55, basePrice = 22000) {
-    const candles = [];
-    let price = basePrice * (0.985 + Math.random() * 0.03);
-    const baseTime = Math.floor(Date.now() / 1000) - totalCount * 900;
-    const trendBias = (Math.random() - 0.48) * (basePrice * 0.0006);
-
-    for (let i = 0; i < totalCount; i++) {
-      const time = baseTime + i * 900;
-      const open = Number(price.toFixed(2));
-
-      const volatility = Math.max(0.8, basePrice * 0.0014) * (0.7 + Math.random() * 0.8);
-      const delta = (Math.random() - 0.49) * volatility * 2 + trendBias * 0.35;
-      const close = Number(Math.max(10, open + delta).toFixed(2));
-
-      const upperWick = Math.random() * (volatility * 0.65);
-      const lowerWick = Math.random() * (volatility * 0.65);
-
-      const high = Number((Math.max(open, close) + upperWick).toFixed(2));
-      const low = Number(Math.max(5, Math.min(open, close) - lowerWick).toFixed(2));
-
-      candles.push({ time, open, high, low, close });
-      price = close;
-    }
-
-    return candles;
-  }
-
   function calculateEMA(candles, period = 20) {
     if (!candles.length) return [];
     const k = 2 / (period + 1);
@@ -372,14 +324,9 @@
     return emaPoints;
   }
 
-  function generateVolumeData(candles) {
+  function buildVolumeData(candles) {
     return candles.map((c) => {
-      const bodySize = Math.abs(c.close - c.open);
-      const baseVol = 1200 + Math.random() * 2500;
-      const value =
-        typeof c.volume === 'number' && c.volume > 0
-          ? c.volume
-          : Math.round(baseVol + bodySize * 65);
+      const value = typeof c.volume === 'number' && c.volume > 0 ? c.volume : 0;
       const isUp = c.close >= c.open;
 
       return {
@@ -388,6 +335,30 @@
         color: isUp ? 'rgba(16, 185, 129, 0.45)' : 'rgba(244, 63, 94, 0.45)',
       };
     });
+  }
+
+  function showSessionBanner(message, isError = false) {
+    if (!el.sessionEndBanner || !el.sessionEndBannerText) return;
+    el.sessionEndBannerText.textContent = message;
+    el.sessionEndBanner.classList.remove(
+      'hidden',
+      'bg-amber-500/10',
+      'border-amber-500/30',
+      'text-amber-200',
+      'bg-rose-500/10',
+      'border-rose-500/30',
+      'text-rose-200'
+    );
+    if (isError) {
+      el.sessionEndBanner.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-200');
+    } else {
+      el.sessionEndBanner.classList.add('bg-amber-500/10', 'border-amber-500/30', 'text-amber-200');
+    }
+  }
+
+  function hideSessionBanner() {
+    if (!el.sessionEndBanner) return;
+    el.sessionEndBanner.classList.add('hidden');
   }
 
   // =========================================================================
@@ -472,7 +443,7 @@
   function applyChartData(candles, initialCount, meta) {
     state.allCandles = candles;
     state.allEma = calculateEMA(state.allCandles, 20);
-    state.allVolumes = generateVolumeData(state.allCandles);
+    state.allVolumes = buildVolumeData(state.allCandles);
     state.initialVisibleCount = initialCount;
     state.visibleCount = initialCount;
     state.scenarioMeta = meta;
@@ -480,6 +451,7 @@
     state.activeTrade = null;
     clearTradePriceLines();
     clearDrawnLines();
+    hideSessionBanner();
     if (el.activePositionCard) el.activePositionCard.classList.add('hidden');
 
     const initialCandles = state.allCandles.slice(0, initialCount);
@@ -499,14 +471,26 @@
         ? `Blind Real Scenario 🎲 • ${meta.timeframe}`
         : `${meta.displayName || meta.symbol} • ${meta.timeframe}`;
     }
-    el.chartPatternBadge.textContent = meta.isReal
-      ? meta.isBlind
+    if (meta.mode === 'latest') {
+      el.chartPatternBadge.textContent = `${meta.period || 'Dec 29–31, 2026'} • Latest`;
+    } else {
+      el.chartPatternBadge.textContent = meta.isBlind
         ? `Hidden Stock #${state.chartNumber}`
-        : `${meta.period || 'Real Market'} • #${state.chartNumber}`
-      : `Simulated #${state.chartNumber}`;
+        : `${meta.period || 'Real Market'} • #${state.chartNumber}`;
+    }
 
     el.currentPriceDisplay.textContent = formatINR(lastCandle.close);
     el.candleCountDisplay.textContent = `${initialCount} / ${state.allCandles.length}`;
+
+    if (el.playLiveBtn) {
+      const canReplay = meta.mode === 'replay' && initialCount < state.allCandles.length;
+      el.playLiveBtn.disabled = !canReplay;
+      el.playLiveBtn.classList.toggle('opacity-50', !canReplay);
+      el.playLiveBtn.classList.toggle('cursor-not-allowed', !canReplay);
+      el.playLiveBtn.title = canReplay
+        ? 'Replay next real candles every 1 second'
+        : 'Play Live is available in Historical Replay mode';
+    }
 
     // Auto-suggest a sensible Stop-Loss ~1.5% below current price
     const suggestedSlOffset = Math.max(5, Number((lastCandle.close * 0.015).toFixed(1)));
@@ -536,41 +520,13 @@
     }
   }
 
-  function appendLiveTickCandle() {
-    const lastCandle = state.allCandles[state.allCandles.length - 1];
-    if (!lastCandle) return;
-
-    const lastEma = state.allEma[state.allEma.length - 1]?.value ?? lastCandle.close;
-    const stepSeconds =
-      state.allCandles.length >= 2 &&
-      typeof lastCandle.time === 'number' &&
-      typeof state.allCandles[state.allCandles.length - 2].time === 'number'
-        ? Math.max(60, lastCandle.time - state.allCandles[state.allCandles.length - 2].time)
-        : 900;
-
-    const nextTime =
-      typeof lastCandle.time === 'number'
-        ? lastCandle.time + stepSeconds
-        : Math.floor(Date.now() / 1000) + state.allCandles.length * 900;
-
-    const open = Number(lastCandle.close.toFixed(2));
-    const volatility = Math.max(0.8, open * 0.0014) * (0.6 + Math.random() * 0.9);
-    const close = Number(Math.max(5, open + (Math.random() - 0.49) * volatility * 2).toFixed(2));
-    const high = Number((Math.max(open, close) + Math.random() * volatility * 0.6).toFixed(2));
-    const low = Number(Math.max(5, Math.min(open, close) - Math.random() * volatility * 0.6).toFixed(2));
-
-    const newCandle = { time: nextTime, open, high, low, close };
-    const k = 2 / (20 + 1);
-    const nextEma = { time: nextTime, value: Number((close * k + lastEma * (1 - k)).toFixed(2)) };
-    const nextVol = {
-      time: nextTime,
-      value: Math.round(1200 + Math.random() * 2500 + Math.abs(close - open) * 65),
-      color: close >= open ? 'rgba(16, 185, 129, 0.45)' : 'rgba(244, 63, 94, 0.45)',
-    };
-
-    state.allCandles.push(newCandle);
-    state.allEma.push(nextEma);
-    state.allVolumes.push(nextVol);
+  function finishHistoricalSession() {
+    stopPlayLive();
+    if (state.activeTrade) {
+      const finalCandle = state.allCandles[state.allCandles.length - 1];
+      closeActiveTrade(finalCandle ? finalCandle.close : null, false);
+    }
+    showSessionBanner('End of Real Historical Session — Load Next Real Chart to Continue', false);
   }
 
   function clearDrawnLines() {
@@ -627,8 +583,15 @@
     }
   }
 
-  function startPlayLiveLoop(intervalMs = 1100) {
+  function startPlayLiveLoop(intervalMs = 1000) {
     if (state.playLiveTimer) clearInterval(state.playLiveTimer);
+    if (state.scenarioMeta.mode !== 'replay' || state.visibleCount >= state.allCandles.length) {
+      if (state.scenarioMeta.mode === 'replay' && state.allCandles.length > 0) {
+        finishHistoricalSession();
+      }
+      return;
+    }
+
     state.isPlayingLive = true;
     if (el.playLiveBtn) {
       el.playLiveBtn.textContent = '⏸ Pause';
@@ -638,12 +601,16 @@
 
     state.playLiveTimer = setInterval(() => {
       if (state.visibleCount >= state.allCandles.length) {
-        appendLiveTickCandle();
+        finishHistoricalSession();
+        return;
       }
 
       const idx = state.visibleCount;
       const nextCandle = state.allCandles[idx];
-      if (!nextCandle) return;
+      if (!nextCandle) {
+        finishHistoricalSession();
+        return;
+      }
 
       if (state.candleSeries) state.candleSeries.update(nextCandle);
       if (state.emaSeries && state.allEma[idx]) state.emaSeries.update(state.allEma[idx]);
@@ -657,6 +624,10 @@
       if (state.activeTrade) {
         updateActiveTradeTick(nextCandle);
       }
+
+      if (state.visibleCount >= state.allCandles.length) {
+        finishHistoricalSession();
+      }
     }, intervalMs);
   }
 
@@ -665,26 +636,18 @@
       stopPlayLive();
       return;
     }
-    startPlayLiveLoop(1200);
-  }
-
-  function loadSimulatedFallback(timeframe, selectedSymbol = 'BLIND', selectedLabel = 'NIFTY50-SIM') {
-    const isBlind = selectedSymbol === 'BLIND';
-    const basePrice = SIM_BASE_PRICES[selectedSymbol] || 22000;
-    const candles = generateRealisticCandles(VISIBLE_CANDLE_COUNT + REVEAL_CANDLE_COUNT, basePrice);
-    applyChartData(candles, VISIBLE_CANDLE_COUNT, {
-      symbol: isBlind ? 'SIM' : selectedSymbol,
-      displayName: isBlind ? 'Blind Real Scenario 🎲' : selectedLabel,
-      period: 'Simulated',
-      timeframe,
-      isBlind,
-      isReal: false,
-    });
+    if (state.scenarioMeta.mode !== 'replay') return;
+    if (state.visibleCount >= state.allCandles.length) {
+      finishHistoricalSession();
+      return;
+    }
+    startPlayLiveLoop(1000);
   }
 
   async function loadRealChart(incrementCounter = false) {
     if (state.isAnimating) return;
     stopPlayLive();
+    hideSessionBanner();
     if (incrementCounter) state.chartNumber += 1;
 
     const selectedSymbol = el.stockSelector ? el.stockSelector.value : 'BLIND';
@@ -693,6 +656,7 @@
         ? el.stockSelector.options[el.stockSelector.selectedIndex].text
         : selectedSymbol;
     const timeframe = el.timeframeSelector ? el.timeframeSelector.value : '15m';
+    const selectedMode = el.modeSelector ? el.modeSelector.value : 'latest';
     const isBlind = selectedSymbol === 'BLIND';
 
     if (el.loadRealChartBtn) {
@@ -705,12 +669,16 @@
         : `${selectedLabel} • ${timeframe}`;
     }
     if (el.chartPatternBadge) {
-      el.chartPatternBadge.textContent = 'Fetching chart...';
+      el.chartPatternBadge.textContent = 'Fetching real chart...';
     }
 
     try {
       const Auth = window.TradeSikhoAuth;
-      const params = new URLSearchParams({ symbol: selectedSymbol, timeframe });
+      const params = new URLSearchParams({
+        symbol: selectedSymbol,
+        timeframe,
+        mode: selectedMode,
+      });
       const res = await fetch(`${CHARTS_SCENARIO_API_URL}?${params.toString()}`, {
         headers: Auth ? Auth.getAuthHeaders() : {},
       });
@@ -719,8 +687,10 @@
       if (handleAuthFailure(res, data)) return;
 
       if (Auth && Auth.isFreeLimitResponse(res, data)) {
-        Auth.openProModal(data.error || data.message || 'Unlock TradeSikho Pro for ₹149 to access unlimited real market charts!');
-        loadSimulatedFallback(timeframe, selectedSymbol, selectedLabel);
+        const limitMsg = data.error || data.message || 'Unlock TradeSikho Pro for ₹149 to access unlimited real market charts!';
+        Auth.openProModal(limitMsg);
+        if (el.chartPatternBadge) el.chartPatternBadge.textContent = 'Pro Required';
+        showSessionBanner(limitMsg, true);
         return;
       }
 
@@ -734,14 +704,17 @@
 
       if (Array.isArray(data.initialCandles) && Array.isArray(data.futureCandles)) {
         combinedCandles = [...data.initialCandles, ...data.futureCandles];
-        initialCount = data.initialCandles.length;
+        initialCount = selectedMode === 'latest' ? combinedCandles.length : data.initialCandles.length;
       } else if (Array.isArray(data.candles)) {
         combinedCandles = data.candles;
-        initialCount = Math.min(VISIBLE_CANDLE_COUNT, Math.max(1, combinedCandles.length - 5));
+        initialCount =
+          selectedMode === 'latest'
+            ? combinedCandles.length
+            : Math.min(VISIBLE_CANDLE_COUNT, Math.max(1, combinedCandles.length - 1));
       }
 
-      if (combinedCandles.length < 10) {
-        throw new Error('Insufficient candle data returned from backend.');
+      if (combinedCandles.length < 1) {
+        throw new Error('No real candle data returned from backend.');
       }
 
       const normalized = combinedCandles.map((c) => ({
@@ -758,16 +731,22 @@
         displayName: isBlind ? 'Blind Real Scenario 🎲' : (data.stockName || data.name || selectedLabel),
         period: data.period || data.dateRange || data.dateLabel || '',
         timeframe: data.timeframe || timeframe,
+        mode: data.mode || selectedMode,
         isBlind,
         isReal: true,
       });
-    } catch (_) {
-      // Graceful fallback if backend /api/charts/scenario is offline
-      loadSimulatedFallback(timeframe, selectedSymbol, selectedLabel);
+    } catch (err) {
+      if (el.chartPatternBadge) {
+        el.chartPatternBadge.textContent = 'Unavailable';
+      }
+      showSessionBanner(
+        err?.message || 'Unable to load real market data. Please ensure the backend server is running and try again.',
+        true
+      );
     } finally {
       if (el.loadRealChartBtn) {
         el.loadRealChartBtn.disabled = false;
-        el.loadRealChartBtn.textContent = 'Load Real Chart';
+        el.loadRealChartBtn.textContent = selectedMode === 'latest' ? 'Refresh Latest' : 'Load Real Chart';
       }
     }
   }
@@ -1005,8 +984,8 @@
       el.activeSlPrice.textContent = formatINR(stopLoss);
     }
 
-    // Keep candles moving live so the user can watch price action unfold
-    if (!state.isPlayingLive) {
+    // Keep candles moving live in Historical Replay mode so the user can watch price action unfold
+    if (!state.isPlayingLive && state.scenarioMeta.mode === 'replay' && state.visibleCount < state.allCandles.length) {
       startPlayLiveLoop(1000);
     }
   }
@@ -1582,6 +1561,9 @@
     }
     if (el.timeframeSelector) {
       el.timeframeSelector.addEventListener('change', () => loadRealChart(true));
+    }
+    if (el.modeSelector) {
+      el.modeSelector.addEventListener('change', () => loadRealChart(false));
     }
 
     if (el.closeTradeBtn) {
