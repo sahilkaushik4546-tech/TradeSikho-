@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Plan &amp; Billing — TradeSikho</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Crect x='7' y='16' width='4' height='8' rx='1' fill='%2310b981'/%3E%3Cline x1='9' y1='13' x2='9' y2='26' stroke='%2310b981' stroke-width='1.8'/%3E%3Crect x='14' y='11' width='4' height='9' rx='1' fill='%2334d399'/%3E%3Cline x1='16' y1='8' x2='16' y2='22' stroke='%2334d399' stroke-width='1.8'/%3E%3Crect x='21' y='6' width='4' height='10' rx='1' fill='%2310b981'/%3E%3Cline x1='23' y1='4' x2='23' y2='18' stroke='%2310b981' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">TradeSikho</span>
+      </a>
+
+      <nav class="flex items-center gap-2.5 lg:gap-4 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0">
+        <a href="/" class="text-slate-300 hover:text-white transition-colors">Home</a>
+        <a href="/workspace.html" class="text-slate-300 hover:text-white transition-colors">Workspace</a>
+        <a href="/tests.html" class="text-slate-300 hover:text-white transition-colors">Tests</a>
+        <a href="/tutorial.html" data-nav-tutorial class="text-slate-300 hover:text-white transition-colors hidden sm:inline">Full Tutorial</a>
+        <a href="/web-tutorial.html" class="text-slate-300 hover:text-white transition-colors hidden md:inline">Web Tutorial</a>
+        <a href="/about.html" class="text-slate-300 hover:text-white transition-colors hidden md:inline">About</a>
+        <div id="nav-auth-container" class="flex items-center"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs font-semibold text-amber-400 mb-2">
+          Subscription &amp; Billing
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">My Plan, Expiry &amp; Payment History</h1>
+        <p class="text-sm text-slate-400 mt-1">
+          Track your active learning plan, remaining days, and secure payment transactions.
+        </p>
+      </div>
+      <a
+        href="/profile.html"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 transition-colors shrink-0"
+      >
+        ← Back to Profile
+      </a>
+    </div>
+
+    <!-- Section 1: Live Plan Expiry Countdown Card -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 shadow-xl shadow-black/20 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Active Plan</span>
+          <h2 id="sub-active-plan" class="text-2xl font-extrabold text-emerald-400 mt-0.5">Free</h2>
+        </div>
+
+        <div class="text-left sm:text-right">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Exact Expiry Date</span>
+          <span id="sub-expiry-date" class="text-base font-bold text-white mt-0.5 block">No active paid plan</span>
+        </div>
+      </div>
+
+      <!-- Days Remaining Progress Bar -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-medium">Days Remaining</span>
+          <span id="sub-days-remaining" class="font-extrabold text-cyan-300 tabular-nums">—</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
+          <div id="sub-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Warning Alert Banner (<= 5 days or expired) -->
+      <div id="sub-warning-banner" class="hidden rounded-xl bg-amber-500/15 border border-amber-500/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p id="sub-warning-text" class="text-xs sm:text-sm font-bold text-amber-200"></p>
+        <button
+          id="sub-renew-early-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition-all shrink-0"
+        >
+          Renew Early →
+        </button>
+      </div>
+    </section>
+
+    <!-- Section 2: Quick Plan Selector Cards -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-lg font-extrabold text-white">Upgrade or Renew Plan</h2>
+        <p class="text-xs text-slate-400">Choose any plan below to open the TradeSikho Secure Checkout.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- 1 Month (₹149) -->
+        <div class="rounded-2xl bg-slate-900/75 border border-slate-800 hover:border-emerald-500/40 p-5 flex flex-col justify-between space-y-4 transition-colors">
+          <div class="space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">1-Month Starter</span>
+            <div class="flex items-baseline gap-1">
+              <span class="text-3xl font-extrabold text-white">₹149</span>
+              <span class="text-xs text-slate-400">/ 1 month</span>
+            </div>
+            <p class="text-xs text-slate-400">Full 15-Chapter Tutorial + Easy Tests + Unlimited Chart Practice.</p>
+          </div>
+          <button
+            type="button"
+            data-tier="1"
+            data-plan="1m"
+            data-amount="149"
+            class="quick-plan-btn w-full py-2.5 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-white font-bold text-xs sm:text-sm border border-slate-700 transition-all"
+          >
+            Choose 1 Month (₹149)
+          </button>
+        </div>
+
+        <!-- 2 Months (₹269) -->
+        <div class="rounded-2xl bg-slate-900/75 border border-cyan-500/40 hover:border-cyan-400 p-5 flex flex-col justify-between space-y-4 transition-colors">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">2-Months Pro</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Save ₹29</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-3xl font-extrabold text-white">₹269</span>
+              <span class="text-xs text-slate-400">/ 2 months</span>
+            </div>
+            <p class="text-xs text-slate-400">Everything in 1 Month + Medium Level Tests + Mistake Analytics.</p>
+          </div>
+          <button
+            type="button"
+            data-tier="2"
+            data-plan="2m"
+            data-amount="269"
+            class="quick-plan-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-cyan-500/20 transition-all"
+          >
+            Choose 2 Months (₹269)
+          </button>
+        </div>
+
+        <!-- 3 Months (₹379) -->
+        <div class="rounded-2xl bg-slate-900/75 border-2 border-amber-500/60 p-5 flex flex-col justify-between space-y-4 shadow-xl shadow-amber-500/10">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">3-Months Master</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">Best Value</span>
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-3xl font-extrabold text-white">₹379</span>
+              <span class="text-xs text-slate-400">/ 3 months</span>
+            </div>
+            <p class="text-xs text-slate-400">Everything in 2 Months + High Level Tests + Full AI Tutor Priority.</p>
+          </div>
+          <button
+            type="button"
+            data-tier="3"
+            data-plan="3m"
+            data-amount="379"
+            class="quick-plan-btn w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/25 transition-all"
+          >
+            Choose 3 Months (₹379)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Complete Payment & Bank History Table -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 shadow-xl shadow-black/20 space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Complete Payment &amp; Bank History</h2>
+          <p class="text-xs text-slate-400">All initiated and completed transactions</p>
+        </div>
+        <button
+          id="refresh-payments-btn"
+          type="button"
+          class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
+        >
+          Refresh
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+              <th class="py-3 px-3">Order ID</th>
+              <th class="py-3 px-3">Plan</th>
+              <th class="py-3 px-3">Amount</th>
+              <th class="py-3 px-3">Method</th>
+              <th class="py-3 px-3">Bank / App</th>
+              <th class="py-3 px-3">Masked Detail</th>
+              <th class="py-3 px-3">Date &amp; Time</th>
+              <th class="py-3 px-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="payment-history-tbody" class="divide-y divide-slate-800/70 text-slate-300">
+            <tr>
+              <td colspan="8" class="py-6 text-center text-xs text-slate-500">Loading payment history...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mandatory Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-xs sm:text-sm text-slate-400">
+        Disclaimer: Strictly for educational and virtual practice purposes only. Not SEBI-registered financial advice. Real market trading involves financial risk.
+        <button type="button" class="open-terms-btn ml-2 text-emerald-400 hover:text-emerald-300 underline font-semibold">Terms &amp; Disclaimer</button>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Auth = window.TradeSikhoAuth;
+      const API_BASE = Auth.API_BASE;
+
+      const el = {
+        activePlan: document.getElementById('sub-active-plan'),
+        expiryDate: document.getElementById('sub-expiry-date'),
+        daysRemaining: document.getElementById('sub-days-remaining'),
+        progressBar: document.getElementById('sub-progress-bar'),
+        warningBanner: document.getElementById('sub-warning-banner'),
+        warningText: document.getElementById('sub-warning-text'),
+        renewEarlyBtn: document.getElementById('sub-renew-early-btn'),
+        historyBody: document.getElementById('payment-history-tbody'),
+        refreshBtn: document.getElementById('refresh-payments-btn'),
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatPlanLabel(planVal, amountVal) {
+        const s = String(planVal || '').toLowerCase();
+        if (s.includes('3') || s.includes('master') || Number(amountVal) === 379) return '3-Months Master';
+        if (s.includes('2') || s.includes('pro') || Number(amountVal) === 269) return '2-Months Pro';
+        if (s.includes('1') || s.includes('starter') || Number(amountVal) === 149) return '1-Month Starter';
+        return planVal || '—';
+      }
+
+      function renderPlanCountdown(user) {
+        const isAdmin = (Auth.isAdminUser && Auth.isAdminUser()) || String(user?.role || '').toLowerCase() === 'admin';
+        if (isAdmin) {
+          el.activePlan.textContent = 'Admin Lifetime Full Access';
+          el.expiryDate.textContent = 'Lifetime (No Expiry)';
+          el.daysRemaining.textContent = 'Unlimited Access';
+          el.daysRemaining.className = 'font-extrabold text-cyan-300';
+          el.progressBar.style.width = '100%';
+          el.warningBanner.classList.add('hidden');
+          return;
+        }
+
+        const tier = Auth.getPlanTier();
+        const planNames = {
+          0: 'Free',
+          1: '1-Month Starter (₹149)',
+          2: '2-Months Pro (₹269)',
+          3: '3-Months Master (₹379)',
+        };
+        el.activePlan.textContent = planNames[tier] || 'Free';
+
+        const rawExpiry = user?.planExpiry || user?.plan_expiry;
+        if (tier === 0 && !rawExpiry) {
+          el.expiryDate.textContent = 'No active paid plan';
+          el.daysRemaining.textContent = '0 Days (Free Tier)';
+          el.progressBar.style.width = '0%';
+          el.warningBanner.classList.add('hidden');
+          return;
+        }
+
+        const expDate = rawExpiry ? new Date(rawExpiry) : (() => { const d = new Date(); d.setDate(d.getDate() + ((tier || 1) * 30)); return d; })();
+        el.expiryDate.textContent = expDate.toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        });
+
+        const msLeft = expDate.getTime() - Date.now();
+        const daysLeft = Math.ceil(msLeft / (1000 * 60 * 60 * 24));
+        const totalCycleDays = Math.max(30, (tier || 1) * 30);
+        const pct = Math.max(0, Math.min(100, Math.round((daysLeft / totalCycleDays) * 100)));
+
+        if (daysLeft <= 0) {
+          el.daysRemaining.textContent = 'Expired (0 Days Left)';
+          el.daysRemaining.className = 'font-extrabold text-rose-400 tabular-nums';
+          el.progressBar.style.width = '0%';
+          el.warningBanner.classList.remove('hidden');
+          el.warningText.textContent = 'Your Pro plan has expired! Renew now to keep access to Chapters 6–15 and Medium/High tests.';
+        } else {
+          el.daysRemaining.textContent = `${daysLeft} Days Remaining`;
+          el.daysRemaining.className = `font-extrabold tabular-nums ${daysLeft <= 5 ? 'text-amber-400' : 'text-cyan-300'}`;
+          el.progressBar.style.width = `${pct}%`;
+
+          if (daysLeft <= 5) {
+            el.warningBanner.classList.remove('hidden');
+            el.warningText.textContent = `Heads up! Only ${daysLeft} day${daysLeft === 1 ? '' : 's'} left on your plan. Renew early to avoid losing Pro access.`;
+          } else {
+            el.warningBanner.classList.add('hidden');
+          }
+        }
+      }
+
+      async function loadSubscriptionData() {
+        let user = Auth.getUser();
+        if (Auth.getToken()) {
+          try {
+            const res = await fetch(`${API_BASE}/api/auth/me`, { headers: Auth.getAuthHeaders() });
+            const data = await res.json().catch(() => ({}));
+            if (Auth.handleAuthFailure && Auth.handleAuthFailure(res, data)) return;
+            if (res.ok) {
+              user = data.user || data;
+              Auth.setAuth(Auth.getToken(), user);
+            }
+          } catch (_) {}
+        }
+        renderPlanCountdown(user);
+      }
+
+      async function loadPaymentHistory() {
+        let localHistory = [];
+        try {
+          localHistory = JSON.parse(localStorage.getItem('tradesikho_payment_history') || '[]') || [];
+        } catch (_) {}
+
+        let serverHistory = [];
+        if (Auth.getToken()) {
+          try {
+            const res = await fetch(`${API_BASE}/api/payments/history`, { headers: Auth.getAuthHeaders() });
+            const data = await res.json().catch(() => ({}));
+            if (Auth.handleAuthFailure && Auth.handleAuthFailure(res, data)) return;
+            if (res.ok) {
+              serverHistory = Array.isArray(data) ? data : data.payments || data.history || [];
+            }
+          } catch (_) {}
+        }
+
+        const combined = serverHistory.length > 0 ? serverHistory : localHistory;
+        if (combined.length === 0) {
+          el.historyBody.innerHTML = `
+            <tr>
+              <td colspan="8" class="py-6 text-center text-xs text-slate-500">No payment transactions yet.</td>
+            </tr>
+          `;
+          return;
+        }
+
+        el.historyBody.innerHTML = combined
+          .map((p) => {
+            const status = String(p.status || 'SUCCESS').toUpperCase();
+            const isSuccess = status === 'SUCCESS';
+            const isInitiated = status === 'INITIATED';
+            const badgeClass = isSuccess
+              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+              : isInitiated
+              ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+              : 'bg-rose-500/15 text-rose-300 border border-rose-500/30';
+            const rawDate = p.createdAt || p.created_at || p.date;
+            const dateStr = rawDate
+              ? new Date(rawDate).toLocaleString('en-IN', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })
+              : '—';
+
+            const planLabel = formatPlanLabel(p.plan || p.planName, p.amount);
+            const methodLabel = p.paymentMethod || p.payment_method || p.method || 'UPI';
+            const bankLabel = p.providerOrBank || p.provider_or_bank || p.bankApp || p.bank || '—';
+            const maskedLabel = p.maskedDetail || p.masked_detail || '—';
+
+            return `
+              <tr class="hover:bg-slate-900/60 transition-colors">
+                <td class="py-3 px-3 font-mono text-xs text-white">${escapeHtml(p.orderId || p.order_id || '—')}</td>
+                <td class="py-3 px-3 font-semibold text-slate-200">${escapeHtml(planLabel)}</td>
+                <td class="py-3 px-3 font-bold text-white tabular-nums">₹${escapeHtml(p.amount ?? '—')}</td>
+                <td class="py-3 px-3">${escapeHtml(methodLabel)}</td>
+                <td class="py-3 px-3">${escapeHtml(bankLabel)}</td>
+                <td class="py-3 px-3 font-mono text-xs text-slate-400">${escapeHtml(maskedLabel)}</td>
+                <td class="py-3 px-3 text-xs text-slate-400 whitespace-nowrap">${escapeHtml(dateStr)}</td>
+                <td class="py-3 px-3">
+                  <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${badgeClass}">
+                    ${escapeHtml(status)}
+                  </span>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      document.querySelectorAll('.quick-plan-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tier = Number(btn.getAttribute('data-tier'));
+          const plan = btn.getAttribute('data-plan');
+          const amount = Number(btn.getAttribute('data-amount'));
+          Auth.openCheckoutForPlan(tier, plan, amount, btn);
+        });
+      });
+
+      if (el.renewEarlyBtn) {
+        el.renewEarlyBtn.addEventListener('click', () => Auth.openProModal());
+      }
+      if (el.refreshBtn) {
+        el.refreshBtn.addEventListener('click', loadPaymentHistory);
+      }
+
+      window.addEventListener('tradesikho:pro-unlocked', (e) => {
+        if (e.detail?.user) {
+          renderPlanCountdown(e.detail.user);
+        }
+        loadSubscriptionData();
+        loadPaymentHistory();
+      });
+      window.addEventListener('tradesikho:auth-changed', () => {
+        loadSubscriptionData();
+        loadPaymentHistory();
+      });
+
+      loadSubscriptionData();
+      loadPaymentHistory();
+    })();
+  </script>
+</body>
+</html>

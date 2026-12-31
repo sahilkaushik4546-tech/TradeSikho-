@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &amp; Certificate — TradeSikho</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Crect x='7' y='16' width='4' height='8' rx='1' fill='%2310b981'/%3E%3Cline x1='9' y1='13' x2='9' y2='26' stroke='%2310b981' stroke-width='1.8'/%3E%3Crect x='14' y='11' width='4' height='9' rx='1' fill='%2334d399'/%3E%3Cline x1='16' y1='8' x2='16' y2='22' stroke='%2334d399' stroke-width='1.8'/%3E%3Crect x='21' y='6' width='4' height='10' rx='1' fill='%2310b981'/%3E%3Cline x1='23' y1='4' x2='23' y2='18' stroke='%2310b981' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #certificate-card,
+      #certificate-card * {
+        visibility: visible !important;
+      }
+      #certificate-card {
+        position: fixed !important;
+        inset: 24px !important;
+        background: #020617 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">TradeSikho</span>
+      </a>
+
+      <nav class="flex items-center gap-2.5 lg:gap-4 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0">
+        <a href="/" class="text-slate-300 hover:text-white transition-colors">Home</a>
+        <a href="/workspace.html" class="text-slate-300 hover:text-white transition-colors">Workspace</a>
+        <a href="/tests.html" class="text-slate-300 hover:text-white transition-colors">Tests</a>
+        <a href="/tutorial.html" data-nav-tutorial class="text-slate-300 hover:text-white transition-colors hidden sm:inline">Full Tutorial</a>
+        <a href="/web-tutorial.html" class="text-slate-300 hover:text-white transition-colors hidden md:inline">Web Tutorial</a>
+        <a href="/about.html" class="text-slate-300 hover:text-white transition-colors hidden md:inline">About</a>
+        <div id="nav-auth-container" class="flex items-center"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <span id="prof-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-xs font-semibold text-cyan-300 mb-2">
+          Trader Dashboard
+        </span>
+        <h1 id="prof-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          My Profile, Mastery &amp; Certificate
+        </h1>
+        <p id="prof-subtitle" class="text-sm text-slate-400 mt-1">
+          Track your subscription plan, skill mastery badges, and official completion certificate.
+        </p>
+      </div>
+      <a
+        href="/workspace.html"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 transition-colors shrink-0"
+      >
+        Back to Workspace →
+      </a>
+    </div>
+
+    <!-- Section 1: Account & Subscription Card -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 shadow-xl shadow-black/20 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="profile-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+            T
+          </div>
+          <div>
+            <h2 id="profile-name" class="text-lg sm:text-xl font-extrabold text-white">Guest Trader</h2>
+            <p id="profile-email" class="text-xs sm:text-sm text-slate-400">Not logged in — login to sync your account</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            href="/subscription.html"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-xs sm:text-sm border border-slate-700 transition-colors"
+          >
+            My Plan / Billing →
+          </a>
+          <button
+            id="profile-upgrade-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition-all"
+          >
+            Upgrade / Renew Plan
+          </button>
+          <button
+            id="profile-logout-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm border border-slate-700 transition-colors"
+          >
+            Logout
+          </button>
+          <button
+            id="profile-delete-btn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 font-bold text-xs sm:text-sm border border-rose-500/40 transition-colors"
+          >
+            Delete Account Permanently
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2 border-t border-slate-800/80">
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+          <span id="lbl-balance" class="text-xs text-slate-400 block">Virtual Balance</span>
+          <span id="profile-balance" class="text-xl font-extrabold text-emerald-400 tabular-nums mt-1 block">₹1,00,000</span>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+          <span id="lbl-plan" class="text-xs text-slate-400 block">Current Plan</span>
+          <span id="profile-plan" class="text-lg font-extrabold text-amber-400 mt-1 block">Free</span>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+          <span id="lbl-expiry" class="text-xs text-slate-400 block">Plan Expiry Date</span>
+          <span id="profile-expiry" class="text-sm font-bold text-slate-200 mt-1.5 block">—</span>
+        </div>
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4">
+          <span id="lbl-trades" class="text-xs text-slate-400 block">Practice Trades &amp; Win Rate</span>
+          <span id="profile-trades-summary" class="text-sm font-bold text-cyan-300 mt-1.5 block">0 Trades (0%)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Skill Mastery Badges -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 shadow-xl shadow-black/20 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="badges-title" class="text-lg font-extrabold text-white">Skill Mastery Badges</h2>
+          <p id="badges-subtitle" class="text-xs text-slate-400">Score 90% or higher in all 4 progressive tests to earn your official certificate.</p>
+        </div>
+        <a href="/tests.html" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
+          Go to Tests →
+        </a>
+      </div>
+
+      <div id="mastery-badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- Section 3: Official TradeSikho Completion Certificate -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 shadow-xl shadow-black/20 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="cert-section-title" class="text-lg font-extrabold text-white">Official TradeSikho Completion Certificate</h2>
+          <p id="cert-section-desc" class="text-xs text-slate-400">Awarded upon clearing all 4 tests with ≥ 90%.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="toggle-sample-cert-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition-colors"
+          >
+            Preview Sample Certificate
+          </button>
+          <button
+            id="print-cert-btn"
+            type="button"
+            class="hidden px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 transition-colors"
+          >
+            Print / Save PDF
+          </button>
+          <button
+            id="download-cert-btn"
+            type="button"
+            class="hidden px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs font-extrabold shadow-lg shadow-emerald-500/20 transition-all"
+          >
+            Download PNG
+          </button>
+        </div>
+      </div>
+
+      <!-- Locked State -->
+      <div id="cert-locked-box" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-8 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto text-xl">
+          🎓
+        </div>
+        <h3 class="text-base font-bold text-white">Certificate Locked — Complete All 4 Tests (90%+)</h3>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-lg mx-auto">
+          Clear Tests 1 through 4 with 90% or higher to unlock your personalized Certificate of Trading Discipline &amp; Technical Analysis, or click <strong>Preview Sample Certificate</strong> above.
+        </p>
+      </div>
+
+      <!-- Sleek Printable / Downloadable Certificate Card -->
+      <div
+        id="certificate-card"
+        class="hidden relative rounded-2xl bg-gradient-to-br from-slate-950 via-[#071122] to-slate-950 border-2 border-amber-500/50 p-8 sm:p-12 text-center space-y-6 shadow-2xl shadow-amber-500/10 overflow-hidden"
+      >
+        <div id="cert-sample-watermark" class="hidden absolute top-4 right-4 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest">
+          Sample Preview
+        </div>
+
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 text-emerald-400 font-extrabold tracking-widest uppercase text-xs">
+            <span class="w-6 h-0.5 bg-emerald-400"></span>
+            TradeSikho Trading Academy
+            <span class="w-6 h-0.5 bg-emerald-400"></span>
+          </div>
+          <h3 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Certificate of Trading Discipline &amp; Technical Analysis
+          </h3>
+        </div>
+
+        <p class="text-xs sm:text-sm text-slate-400 uppercase tracking-widest">This is proudly presented to</p>
+
+        <div class="py-2">
+          <p id="cert-recipient-name" class="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
+            Trader Name
+          </p>
+          <div class="w-64 h-0.5 bg-gradient-to-r from-transparent via-amber-500/60 to-transparent mx-auto mt-3"></div>
+        </div>
+
+        <p class="max-w-2xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed">
+          For demonstrating mastery in Candlestick Price Action, Support &amp; Resistance, Risk Management (2% Rule), and Technical Indicators by achieving 90%+ across all four TradeSikho progressive assessments.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 max-w-2xl mx-auto border-t border-slate-800/80">
+          <div class="text-center sm:text-left">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-500">Date of Issue</span>
+            <span id="cert-issue-date" class="text-sm font-bold text-white"></span>
+          </div>
+
+          <!-- TradeSikho Gold/Emerald Seal -->
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 to-emerald-500 p-0.5 shadow-lg shadow-amber-500/20">
+            <div class="w-full h-full rounded-full bg-slate-950 flex flex-col items-center justify-center">
+              <span class="text-[9px] font-extrabold uppercase tracking-widest text-amber-400">Verified</span>
+              <span class="text-xs font-extrabold text-emerald-400">TradeSikho</span>
+              <span class="text-[8px] text-slate-400">90%+ Mastery</span>
+            </div>
+          </div>
+
+          <div class="text-center sm:text-right">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-500">Authorized By</span>
+            <span class="text-sm font-bold text-emerald-400">TradeSikho Academy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Delete Account & Feedback Modal -->
+  <div id="delete-account-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-slate-900 border border-rose-500/40 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-gradient-to-r from-rose-950/60 via-slate-900 to-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center font-extrabold">!</div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Delete Account Permanently</h3>
+            <p class="text-[11px] text-slate-400">This removes all your trades, notes, and test progress.</p>
+          </div>
+        </div>
+        <button id="delete-modal-close" type="button" class="text-slate-400 hover:text-white text-lg px-2">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="text-xs font-bold text-slate-300 block mb-2">
+            Before you go, please tell us why (Required):
+          </label>
+          <div class="space-y-2 text-xs text-slate-200">
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+              <input type="radio" name="delete-reason" value="Completed my learning" class="accent-rose-500" />
+              <span>Completed my learning</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+              <input type="radio" name="delete-reason" value="Too difficult to understand" class="accent-rose-500" />
+              <span>Too difficult to understand</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+              <input type="radio" name="delete-reason" value="Found another platform" class="accent-rose-500" />
+              <span>Found another platform</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+              <input type="radio" name="delete-reason" value="Privacy / Data cleanup" class="accent-rose-500" />
+              <span>Privacy / Data cleanup</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 cursor-pointer">
+              <input type="radio" name="delete-reason" value="Other" class="accent-rose-500" />
+              <span>Other</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label for="delete-comments" class="text-xs font-semibold text-slate-400 block mb-1.5">
+            Additional Comments (Optional)
+          </label>
+          <textarea
+            id="delete-comments"
+            rows="2"
+            placeholder="Any suggestion to help us improve TradeSikho..."
+            class="w-full rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 px-3 py-2 focus:outline-none focus:border-rose-500"
+          ></textarea>
+        </div>
+
+        <p id="delete-modal-error" class="hidden text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg p-2.5"></p>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button
+            id="delete-modal-cancel"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors"
+          >
+            Cancel
+          </button>
+          <button
+            id="confirm-delete-account-btn"
+            type="button"
+            disabled
+            class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs transition-all"
+          >
+            Submit Feedback &amp; Delete My Account
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-xs sm:text-sm text-slate-400">
+        Disclaimer: Strictly for educational and virtual practice purposes only. Not SEBI-registered financial advice. Real market trading involves financial risk.
+        <button type="button" class="open-terms-btn ml-2 text-emerald-400 hover:text-emerald-300 underline font-semibold">Terms &amp; Disclaimer</button>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Auth = window.TradeSikhoAuth;
+      const API_BASE = Auth.API_BASE;
+
+      const TEST_LABELS = {
+        1: { title: 'Test 1: Candlesticks', sub: 'OHLC & Patterns' },
+        2: { title: 'Test 2: Support / Resistance', sub: 'Zones & Breakouts' },
+        3: { title: 'Test 3: Risk Management', sub: '2% Rule & SL' },
+        4: { title: 'Test 4: Indicators', sub: 'EMA, RSI & Trends' },
+      };
+
+      let previewSample = false;
+      let currentUser = Auth.getUser() || { name: 'Guest Trader', email: 'Not logged in' };
+      let all4Cleared = false;
+
+      const el = {
+        avatar: document.getElementById('profile-avatar'),
+        name: document.getElementById('profile-name'),
+        email: document.getElementById('profile-email'),
+        balance: document.getElementById('profile-balance'),
+        plan: document.getElementById('profile-plan'),
+        expiry: document.getElementById('profile-expiry'),
+        tradesSummary: document.getElementById('profile-trades-summary'),
+        upgradeBtn: document.getElementById('profile-upgrade-btn'),
+        badgesGrid: document.getElementById('mastery-badges-grid'),
+
+        toggleSampleBtn: document.getElementById('toggle-sample-cert-btn'),
+        printCertBtn: document.getElementById('print-cert-btn'),
+        downloadCertBtn: document.getElementById('download-cert-btn'),
+        certLockedBox: document.getElementById('cert-locked-box'),
+        certCard: document.getElementById('certificate-card'),
+        certSampleWatermark: document.getElementById('cert-sample-watermark'),
+        certRecipientName: document.getElementById('cert-recipient-name'),
+        certIssueDate: document.getElementById('cert-issue-date'),
+      };
+
+      function getPlanDisplayName(user) {
+        const tier = Auth.getPlanTier();
+        if (tier === 1) return '1-Month Starter (₹149)';
+        if (tier === 2) return '2-Months Pro (₹269)';
+        if (tier >= 3) return '3-Months Master (₹379)';
+        return user?.isPro ? 'Pro Member' : 'Free';
+      }
+
+      function renderAccountCard(user, trades) {
+        const displayName = user?.name || 'Guest Trader';
+        el.avatar.textContent = displayName.charAt(0).toUpperCase();
+        el.name.textContent = displayName;
+        el.email.textContent = user?.email || 'Not logged in — login to sync your account';
+
+        const totalPnl = trades.reduce((acc, t) => acc + (Number(t.pnl) || 0), 0);
+        const balance = user?.virtualBalance ?? (100000 + totalPnl);
+        el.balance.textContent = `₹${Math.round(balance).toLocaleString('en-IN')}`;
+
+        el.plan.textContent = getPlanDisplayName(user);
+        const tier = Auth.getPlanTier();
+        if (user?.planExpiry || user?.plan_expiry) {
+          el.expiry.textContent = new Date(user.planExpiry || user.plan_expiry).toLocaleDateString('en-IN', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+          });
+        } else if (tier > 0) {
+          const exp = new Date();
+          exp.setMonth(exp.getMonth() + tier);
+          el.expiry.textContent = exp.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        } else {
+          el.expiry.textContent = 'No active paid plan';
+        }
+
+        const totalTrades = trades.length;
+        const wins = trades.filter((t) => (typeof t.won === 'boolean' ? t.won : Number(t.pnl) > 0)).length;
+        const winRate = totalTrades > 0 ? Math.round((wins / totalTrades) * 100) : 0;
+        el.tradesSummary.textContent = `${totalTrades} Trades (${winRate}% Win Rate)`;
+      }
+
+      function renderMasteryBadges(results) {
+        const bestScores = { 1: null, 2: null, 3: null, 4: null };
+
+        // Hydrate from localStorage passed tests too
+        try {
+          const passedArr = JSON.parse(localStorage.getItem('tradesikho_passed_tests') || '[]');
+          passedArr.forEach((n) => {
+            if (bestScores[n] === null) bestScores[n] = 90;
+          });
+        } catch (_) {}
+
+        results.forEach((r) => {
+          const num = Number(r.testNumber ?? r.test_number);
+          if (!num || num < 1 || num > 4) return;
+          const total = Number(r.totalQuestions ?? r.total_questions ?? r.total ?? 0);
+          const marks = Number(r.score ?? r.marks ?? 0);
+          const pct = r.percentage !== undefined ? Math.round(Number(r.percentage)) : total > 0 ? Math.round((marks / total) * 100) : 0;
+          if (bestScores[num] === null || pct > bestScores[num]) {
+            bestScores[num] = pct;
+          }
+        });
+
+        all4Cleared = [1, 2, 3, 4].every((n) => bestScores[n] !== null && bestScores[n] >= 90);
+
+        el.badgesGrid.innerHTML = [1, 2, 3, 4]
+          .map((n) => {
+            const score = bestScores[n];
+            const cleared = score !== null && score >= 90;
+            const prevCleared = n === 1 || (bestScores[n - 1] !== null && bestScores[n - 1] >= 90);
+
+            const statusBadge = cleared
+              ? '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Cleared (90%+)</span>'
+              : prevCleared
+              ? '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Unlocked</span>'
+              : '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">Locked 🔒</span>';
+
+            return `
+              <div class="rounded-2xl bg-slate-950/80 border ${cleared ? 'border-emerald-500/40' : 'border-slate-800'} p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold text-white">${TEST_LABELS[n].title}</span>
+                  ${statusBadge}
+                </div>
+                <p class="text-[11px] text-slate-400">${TEST_LABELS[n].sub}</p>
+                <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                  <span class="text-slate-400">Highest Score:</span>
+                  <span class="font-extrabold tabular-nums ${cleared ? 'text-emerald-400' : 'text-slate-200'}">
+                    ${score !== null ? `${score}%` : '—'}
+                  </span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        renderCertificate();
+      }
+
+      function renderCertificate() {
+        const showCert = all4Cleared || previewSample;
+        el.certLockedBox.classList.toggle('hidden', showCert);
+        el.certCard.classList.toggle('hidden', !showCert);
+        el.printCertBtn.classList.toggle('hidden', !showCert);
+        el.downloadCertBtn.classList.toggle('hidden', !showCert);
+        el.certSampleWatermark.classList.toggle('hidden', all4Cleared || !previewSample);
+
+        el.toggleSampleBtn.textContent = previewSample ? 'Hide Sample Preview' : 'Preview Sample Certificate';
+        el.certRecipientName.textContent = currentUser?.name || 'TradeSikho Scholar';
+        el.certIssueDate.textContent = new Date().toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        });
+      }
+
+      function downloadCertificatePng() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1400;
+        canvas.height = 900;
+        const ctx = canvas.getContext('2d');
+
+        // Dark background
+        const grad = ctx.createLinearGradient(0, 0, 1400, 900);
+        grad.addColorStop(0, '#020617');
+        grad.addColorStop(0.5, '#071122');
+        grad.addColorStop(1, '#020617');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1400, 900);
+
+        // Gold border
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.7)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(36, 36, 1328, 828);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#34d399';
+        ctx.font = 'bold 22px Inter, sans-serif';
+        ctx.fillText('TRADESIKHO TRADING ACADEMY', 700, 130);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 46px Inter, sans-serif';
+        ctx.fillText('Certificate of Trading Discipline & Technical Analysis', 700, 210);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '20px Inter, sans-serif';
+        ctx.fillText('THIS IS PROUDLY PRESENTED TO', 700, 310);
+
+        ctx.fillStyle = '#10b981';
+        ctx.font = 'bold 64px Inter, sans-serif';
+        ctx.fillText(currentUser?.name || 'TradeSikho Scholar', 700, 410);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '22px Inter, sans-serif';
+        ctx.fillText('For achieving 90%+ mastery across Candlesticks, Support & Resistance,', 700, 510);
+        ctx.fillText('Risk Management, and Technical Indicators on TradeSikho.', 700, 548);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '18px Inter, sans-serif';
+        ctx.fillText(`Date: ${el.certIssueDate.textContent}`, 320, 740);
+        ctx.fillText('Authorized By: TradeSikho Academy', 1080, 740);
+
+        const link = document.createElement('a');
+        link.download = `TradeSikho-Certificate-${(currentUser?.name || 'Scholar').replace(/\s+/g, '-')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      }
+
+      async function loadProfileData() {
+        let trades = [];
+        let results = [];
+
+        try {
+          trades = JSON.parse(localStorage.getItem('tradesikho_trade_history') || '[]') || [];
+        } catch (_) {}
+
+        if (Auth.getToken()) {
+          try {
+            const meRes = await fetch(`${API_BASE}/api/auth/me`, { headers: Auth.getAuthHeaders() });
+            const meData = await meRes.json().catch(() => ({}));
+            if (Auth.handleAuthFailure && Auth.handleAuthFailure(meRes, meData)) return;
+            if (meRes.ok) {
+              currentUser = meData.user || meData;
+              Auth.setAuth(Auth.getToken(), currentUser);
+            }
+          } catch (_) {}
+
+          try {
+            const trRes = await fetch(`${API_BASE}/api/trades`, { headers: Auth.getAuthHeaders() });
+            const trData = await trRes.json().catch(() => ({}));
+            if (Auth.handleAuthFailure && Auth.handleAuthFailure(trRes, trData)) return;
+            if (trRes.ok) {
+              trades = Array.isArray(trData) ? trData : trData.trades || trades;
+            }
+          } catch (_) {}
+
+          try {
+            const resRes = await fetch(`${API_BASE}/api/test-results`, { headers: Auth.getAuthHeaders() });
+            const resData = await resRes.json().catch(() => ({}));
+            if (Auth.handleAuthFailure && Auth.handleAuthFailure(resRes, resData)) return;
+            if (resRes.ok) {
+              results = Array.isArray(resData) ? resData : resData.results || [];
+            }
+          } catch (_) {}
+        }
+
+        renderAccountCard(currentUser, trades);
+        renderMasteryBadges(results);
+      }
+
+      el.upgradeBtn.addEventListener('click', () => Auth.openProModal());
+
+      const logoutBtn = document.getElementById('profile-logout-btn');
+      const deleteBtn = document.getElementById('profile-delete-btn');
+      const deleteModal = document.getElementById('delete-account-modal');
+      const deleteClose = document.getElementById('delete-modal-close');
+      const deleteCancel = document.getElementById('delete-modal-cancel');
+      const confirmDeleteBtn = document.getElementById('confirm-delete-account-btn');
+      const deleteComments = document.getElementById('delete-comments');
+      const deleteErr = document.getElementById('delete-modal-error');
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          Auth.clearAuth();
+          localStorage.removeItem('tradesikho_trade_history');
+          localStorage.removeItem('tradesikho_quick_notes');
+          window.location.href = '/login.html';
+        });
+      }
+
+      if (deleteBtn && deleteModal) {
+        deleteBtn.addEventListener('click', () => {
+          if (!Auth.getToken()) {
+            Auth.showToast('Please login first to manage your account.', true);
+            return;
+          }
+          deleteModal.querySelectorAll('input[name="delete-reason"]').forEach((r) => { r.checked = false; });
+          deleteComments.value = '';
+          deleteErr.classList.add('hidden');
+          confirmDeleteBtn.disabled = true;
+          deleteModal.classList.remove('hidden');
+        });
+
+        deleteModal.querySelectorAll('input[name="delete-reason"]').forEach((radio) => {
+          radio.addEventListener('change', () => {
+            confirmDeleteBtn.disabled = false;
+          });
+        });
+
+        [deleteClose, deleteCancel].forEach((btn) => {
+          if (btn) btn.addEventListener('click', () => deleteModal.classList.add('hidden'));
+        });
+
+        confirmDeleteBtn.addEventListener('click', async () => {
+          const selected = deleteModal.querySelector('input[name="delete-reason"]:checked');
+          if (!selected) return;
+          const reason = selected.value;
+          const comments = deleteComments.value.trim();
+
+          confirmDeleteBtn.disabled = true;
+          confirmDeleteBtn.textContent = 'Deleting Account...';
+          deleteErr.classList.add('hidden');
+
+          try {
+            const res = await fetch(`${API_BASE}/api/auth/delete-account`, {
+              method: 'DELETE',
+              headers: Auth.getAuthHeaders({ 'Content-Type': 'application/json' }),
+              body: JSON.stringify({ reason, comments }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              throw new Error(data.error || data.message || `HTTP ${res.status}`);
+            }
+
+            localStorage.clear();
+            window.location.href = '/index.html';
+          } catch (err) {
+            deleteErr.textContent = err.message || 'Could not delete account. Please try again.';
+            deleteErr.classList.remove('hidden');
+            confirmDeleteBtn.disabled = false;
+            confirmDeleteBtn.textContent = 'Submit Feedback & Delete My Account';
+          }
+        });
+      }
+      el.toggleSampleBtn.addEventListener('click', () => {
+        previewSample = !previewSample;
+        renderCertificate();
+      });
+      el.printCertBtn.addEventListener('click', () => window.print());
+      el.downloadCertBtn.addEventListener('click', downloadCertificatePng);
+
+      window.addEventListener('tradesikho:pro-unlocked', loadProfileData);
+      window.addEventListener('tradesikho:auth-changed', loadProfileData);
+
+      loadProfileData();
+    })();
+  </script>
+</body>
+</html>

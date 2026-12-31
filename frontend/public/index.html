@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="8dMB7YoNlb6bRq9T95RPwWUCMI7rO4IlFVSqNj7yciE" />
+  <title>TradeSikho — Learn Trading Without Losing Money</title>
+  <meta name="description" content="TradeSikho is a free virtual stock market and candlestick practice platform for Indian beginners. Master price action, support &amp; resistance, risk management, and chart replay with ₹1,00,000 virtual capital." />
+  <meta name="keywords" content="TradeSikho, virtual trading India, paper trading NSE, candlestick practice, learn stock market trading Hindi English, price action simulator, risk calculator, trading mastery tests" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TradeSikho — Free Virtual Stock Market &amp; Candlestick Practice Platform" />
+  <meta property="og:description" content="Practice live-style Indian NSE candlestick charts with ₹1,00,000 virtual capital, AI Tutor in English &amp; Hinglish, Risk Calculator, and 90%-pass Mastery Tests." />
+  <meta property="og:url" content="https://vercel.app" />
+  <link rel="canonical" href="https://vercel.app" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "EducationalOrganization",
+          "name": "TradeSikho",
+          "url": "https://vercel.app",
+          "description": "Free Virtual Stock Market & Candlestick Practice Platform for Indian Beginners."
+        },
+        {
+          "@type": "WebApplication",
+          "name": "TradeSikho Trading Simulator",
+          "url": "https://vercel.app",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "inLanguage": ["en", "hi"],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR"
+          },
+          "description": "Learn stock market trading without risking real money using historical Indian NSE candlestick charts, Blind Replay Mode, an AI Trading Tutor, and Risk Management tools."
+        }
+      ]
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Crect x='7' y='16' width='4' height='8' rx='1' fill='%2310b981'/%3E%3Cline x1='9' y1='13' x2='9' y2='26' stroke='%2310b981' stroke-width='1.8'/%3E%3Crect x='14' y='11' width='4' height='9' rx='1' fill='%2334d399'/%3E%3Cline x1='16' y1='8' x2='16' y2='22' stroke='%2334d399' stroke-width='1.8'/%3E%3Crect x='21' y='6' width='4' height='10' rx='1' fill='%2310b981'/%3E%3Cline x1='23' y1='4' x2='23' y2='18' stroke='%2310b981' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+
+    .glow-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glow-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -15px rgba(16, 185, 129, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">TradeSikho</span>
+      </a>
+
+      <nav class="flex items-center gap-2.5 lg:gap-4 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0">
+        <a href="/" class="text-emerald-400">Home</a>
+        <a href="/workspace.html" class="text-slate-300 hover:text-white transition-colors">Workspace</a>
+        <a href="/tests.html" class="text-slate-300 hover:text-white transition-colors">Tests</a>
+        <a href="/tutorial.html" data-nav-tutorial class="text-slate-300 hover:text-white transition-colors">Full Tutorial</a>
+        <a href="/web-tutorial.html" class="text-slate-300 hover:text-white transition-colors">Web Tutorial</a>
+        <a href="/about.html" class="text-slate-300 hover:text-white transition-colors">About</a>
+        <div id="nav-auth-container" class="flex items-center"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <!-- Hero Section with Animated Fintech Canvas -->
+    <section class="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-slate-900/80 bg-gradient-to-b from-[#0b1324] to-[#060b16]">
+      <!-- Live Animated Background Canvas -->
+      <canvas id="hero-bg-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
+
+      <!-- Subtle Radial Gradient Orbs + Center Dark Vignette for Headline Readability -->
+      <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[760px] h-[380px] rounded-full bg-emerald-500/15 blur-3xl"></div>
+        <div class="absolute top-24 right-1/4 w-[420px] h-[280px] rounded-full bg-cyan-500/15 blur-3xl"></div>
+        <div
+          class="absolute inset-0"
+          style="background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.72) 0%, rgba(2, 6, 23, 0.28) 55%, transparent 82%);"
+        ></div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div id="hero-badge" class="animate-fade-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-medium text-emerald-400 mb-6 shadow-lg shadow-black/20">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="hero-badge-text">100% Virtual Capital • Real Historical Market Charts</span>
+        </div>
+
+        <h1 id="hero-headline" class="animate-fade-up delay-100 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Learn Trading Without Losing Money —
+          <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
+            Practice, Multitask &amp; Master Charts
+          </span>
+        </h1>
+
+        <p id="hero-subtitle" class="animate-fade-up delay-200 mt-6 max-w-2xl mx-auto text-base sm:text-lg text-slate-300/90 leading-relaxed">
+          Build real chart-reading confidence with ₹1,00,000 virtual capital. Practice on real Nifty &amp; Indian stock charts, set safe stop-losses, and ask the AI Tutor—all in one workspace.
+        </p>
+
+        <div class="animate-fade-up delay-300 mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="/workspace.html"
+            id="hero-cta-primary"
+            class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-base shadow-xl shadow-emerald-500/25 transition-all duration-200 hover:-translate-y-0.5"
+          >
+            <span id="hero-cta-primary-text">Start Practicing</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a
+            href="#how-it-works"
+            id="hero-cta-secondary"
+            class="inline-flex items-center justify-center px-6 py-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 font-semibold text-base transition-colors"
+          >
+            See How It Works
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Simple Learning Flow -->
+    <section id="how-it-works" class="py-12 sm:py-16 bg-slate-950 border-b border-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Beginner Friendly Flow</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">3-Step Simple Learning Flow</h2>
+          <p class="mt-2 text-slate-400 text-sm sm:text-base">Zero confusion—follow these 3 easy steps on every chart.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+          <!-- Step 1 -->
+          <a href="workspace.html" class="block cursor-pointer glow-card rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-emerald-500/50 p-6 relative">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-extrabold text-sm">
+                1
+              </span>
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Step 01</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Pick a Real Chart</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Choose <span class="text-slate-200 font-medium">Blind Real Scenario 🎲</span> or pick Nifty 50, Reliance, TCS &amp; more. Analyze the first 50 candles with 20 EMA &amp; Volume.
+            </p>
+          </a>
+
+          <!-- Step 2 -->
+          <a href="workspace.html" class="block cursor-pointer glow-card rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/50 p-6 relative">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-extrabold text-sm">
+                2
+              </span>
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Step 02</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Choose Logic &amp; Stop-Loss</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Select why you want to trade (Support Bounce, Breakout, etc.) and click <span class="text-cyan-300 font-medium">Auto Safe SL</span> to protect your virtual capital.
+            </p>
+          </a>
+
+          <!-- Step 3 -->
+          <a href="workspace.html" class="block cursor-pointer glow-card rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/50 p-6 relative">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-extrabold text-sm">
+                3
+              </span>
+              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Step 03</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Watch Market Move &amp; Ask AI</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Hit <span class="text-emerald-400 font-medium">BUY</span> or <span class="text-rose-400 font-medium">SELL</span> to watch real historical candles unfold, check your P&amp;L, and ask the AI Tutor why it won or lost.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Market Movers Preview (TradingView-Inspired Top Gainers & Losers) -->
+    <section class="py-12 sm:py-16 bg-slate-950 border-b border-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">TradingView-Inspired</span>
+            <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Market Movers (Top Gainers &amp; Losers)</h2>
+            <p class="mt-1 text-slate-400 text-sm">Pick any trending Indian stock or index and jump straight into chart practice.</p>
+          </div>
+          <a href="workspace.html" class="text-xs sm:text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+            Open Full Workspace →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Top Gainers -->
+          <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Top Gainers
+              </h3>
+              <span class="text-[11px] text-slate-500">NSE Leaders</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                <div>
+                  <span class="text-sm font-bold text-white">RELIANCE</span>
+                  <span class="block text-[11px] text-slate-400">Reliance Industries</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums">+2.84%</span>
+                  <a href="workspace.html?symbol=RELIANCE.NS" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors">Practice Chart →</a>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                <div>
+                  <span class="text-sm font-bold text-white">TATAMOTORS</span>
+                  <span class="block text-[11px] text-slate-400">Tata Motors Ltd</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums">+2.31%</span>
+                  <a href="workspace.html?symbol=TATAMOTORS.NS" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors">Practice Chart →</a>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                <div>
+                  <span class="text-sm font-bold text-white">ICICIBANK</span>
+                  <span class="block text-[11px] text-slate-400">ICICI Bank Ltd</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums">+1.92%</span>
+                  <a href="workspace.html?symbol=ICICIBANK.NS" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors">Practice Chart →</a>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                <div>
+                  <span class="text-sm font-bold text-white">NIFTY 50</span>
+                  <span class="block text-[11px] text-slate-400">Benchmark Index</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 tabular-nums">+1.18%</span>
+                  <a href="workspace.html?symbol=%5ENSEI" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors">Practice Chart →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Losers -->
+          <div class="rounded-2xl bg-slate-900/70 border border-slate-800 p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-bold text-rose-400 uppercase tracking-wider flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                Top Losers
+              </h3>
+              <span class="text-[11px] text-slate-500">Short / Pullback Setups</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                <div>
+                  <span class="text-sm font-bold text-white">INFY</span>
+                  <span class="block text-[11px] text-slate-400">Infosys Ltd</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 tabular-nums">-2.14%</span>
+                  <a href="workspace.html?symbol=INFY.NS" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors">Practice Chart →</a>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                <div>
+                  <span class="text-sm font-bold text-white">HDFCBANK</span>
+                  <span class="block text-[11px] text-slate-400">HDFC Bank Ltd</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 tabular-nums">-1.67%</span>
+                  <a href="workspace.html?symbol=HDFCBANK.NS" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors">Practice Chart →</a>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                <div>
+                  <span class="text-sm font-bold text-white">TCS</span>
+                  <span class="block text-[11px] text-slate-400">Tata Consultancy</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 tabular-nums">-1.25%</span>
+                  <a href="workspace.html?symbol=TCS.NS" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors">Practice Chart →</a>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800/80">
+                <div>
+                  <span class="text-sm font-bold text-white">SBIN</span>
+                  <span class="block text-[11px] text-slate-400">State Bank of India</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30 tabular-nums">-0.94%</span>
+                  <a href="workspace.html?symbol=SBIN.NS" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-200 transition-colors">Practice Chart →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-12 sm:py-16 bg-slate-950/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Everything You Need to Learn Safely</h2>
+          <p class="mt-2 text-slate-400 text-sm sm:text-base">Designed for Indian retail beginners who want structured practice before risking real capital.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Chart Replay Practice -->
+          <div class="glow-card group rounded-2xl bg-slate-900/70 border border-slate-800/90 p-7 hover:border-emerald-500/50 hover:bg-slate-900 shadow-lg shadow-black/20">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Chart Replay Practice</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Analyze 50 real candlesticks with 20 EMA &amp; Volume, pick a trade logic, set your stop-loss, and reveal the next historical candles to see your P&amp;L.
+            </p>
+          </div>
+
+          <!-- Card 2: Multitask Study & AI Tutor -->
+          <div class="glow-card group rounded-2xl bg-slate-900/70 border border-slate-800/90 p-7 hover:border-cyan-500/50 hover:bg-slate-900 shadow-lg shadow-black/20">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5 group-hover:scale-105 transition-transform">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Multitask Study &amp; AI Tutor</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Practice charts on the left while using the AI Tutor Chat, synced Quick Notes, and a live Risk Calculator on the right—no tab switching needed.
+            </p>
+          </div>
+
+          <!-- Card 3: Interactive Tests -->
+          <a href="/tests.html" class="glow-card block group rounded-2xl bg-slate-900/70 border border-slate-800/90 p-7 hover:border-amber-500/50 hover:bg-slate-900 shadow-lg shadow-black/20">
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <span class="text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                Live Now
+              </span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Interactive Tests</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Challenge yourself with 4 progressive MCQ tests on candlesticks, support-resistance, risk management, and indicators with clear explanations.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mandatory Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-xs sm:text-sm text-slate-400">
+        Disclaimer: Strictly for educational and virtual practice purposes only. Not SEBI-registered financial advice. Real market trading involves financial risk.
+        <button type="button" class="open-terms-btn ml-2 text-emerald-400 hover:text-emerald-300 underline font-semibold">Terms &amp; Disclaimer</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightweight Animated Candlestick & Trendline Hero Canvas -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('hero-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let candles = [];
+      let tick = 0;
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        initCandles();
+      }
+
+      function initCandles() {
+        candles = [];
+        const count = Math.max(14, Math.floor(width / 70));
+        for (let i = 0; i < count; i++) {
+          candles.push({
+            x: (i / count) * width + Math.random() * 35,
+            y: height * (0.25 + Math.random() * 0.55),
+            bodyH: 18 + Math.random() * 38,
+            wickH: 10 + Math.random() * 22,
+            speedY: (Math.random() - 0.5) * 0.22,
+            speedX: 0.12 + Math.random() * 0.18,
+            isBull: Math.random() > 0.42,
+            alpha: 0.45,
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        tick += 0.01;
+
+        // Bright glowing trend / EMA wave line
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+        ctx.lineWidth = 2.4;
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
+        ctx.shadowBlur = 12;
+        for (let x = 0; x <= width; x += 24) {
+          const y = height * 0.58 + Math.sin(x * 0.005 + tick) * 36 - x * 0.06;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Floating glowing candlesticks
+        candles.forEach((c) => {
+          c.x += c.speedX;
+          c.y += c.speedY;
+          if (c.x > width + 30) c.x = -30;
+          if (c.y < 40 || c.y > height - 40) c.speedY *= -1;
+
+          const color = c.isBull
+            ? 'rgba(16, 185, 129, 0.45)'
+            : 'rgba(244, 63, 94, 0.45)';
+
+          ctx.save();
+          ctx.shadowColor = c.isBull ? 'rgba(16, 185, 129, 0.35)' : 'rgba(244, 63, 94, 0.35)';
+          ctx.shadowBlur = 8;
+
+          // Wick
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(c.x, c.y - c.bodyH / 2 - c.wickH);
+          ctx.lineTo(c.x, c.y + c.bodyH / 2 + c.wickH);
+          ctx.stroke();
+
+          // Body
+          ctx.fillStyle = color;
+          ctx.fillRect(c.x - 5, c.y - c.bodyH / 2, 10, c.bodyH);
+          ctx.restore();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+  </script>
+  <script src="js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      const HERO_COPY = {
+        en: {
+          badge: '100% Virtual Capital • Real Historical Market Charts',
+          headlineMain: 'Learn Trading Without Losing Money —',
+          headlineSub: 'Practice, Multitask & Master Charts',
+          subtitle:
+            'Build real chart-reading confidence with ₹1,00,000 virtual capital. Practice on real Nifty & Indian stock charts, set safe stop-losses, and ask the AI Tutor—all in one workspace.',
+          ctaPrimary: 'Start Practicing',
+          ctaSecondary: 'See How It Works',
+        },
+        hinglish: {
+          badge: '100% Virtual Capital • Asli Historical Market Charts',
+          headlineMain: 'Seekho Trading Bina Paisa Khoye —',
+          headlineSub: 'Practice, Multitask & Master Charts',
+          subtitle:
+            'Virtual ₹1,00,000 capital ke saath chart-reading confidence banayein. Asli Nifty aur Indian stock charts par practice karein, safe stop-loss lagayein, aur AI Tutor se seekhein—sab ek workspace mein.',
+          ctaPrimary: 'Practice Shuru Karein',
+          ctaSecondary: 'Kaise Kaam Karta Hai',
+        },
+      };
+
+      function applyHeroLanguage(lang) {
+        const copy = HERO_COPY[lang] || HERO_COPY.en;
+        const badgeText = document.getElementById('hero-badge-text');
+        const headline = document.getElementById('hero-headline');
+        const subtitle = document.getElementById('hero-subtitle');
+        const ctaPrimaryText = document.getElementById('hero-cta-primary-text');
+        const ctaSecondary = document.getElementById('hero-cta-secondary');
+
+        if (badgeText) badgeText.textContent = copy.badge;
+        if (headline) {
+          headline.innerHTML = `${copy.headlineMain} <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">${copy.headlineSub}</span>`;
+        }
+        if (subtitle) subtitle.textContent = copy.subtitle;
+        if (ctaPrimaryText) ctaPrimaryText.textContent = copy.ctaPrimary;
+        if (ctaSecondary) ctaSecondary.textContent = copy.ctaSecondary;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.TradeSikhoAuth) {
+          applyHeroLanguage(window.TradeSikhoAuth.getLanguage());
+        }
+      });
+
+      window.addEventListener('tradesikho:lang-changed', (e) => {
+        applyHeroLanguage(e.detail?.lang || 'en');
+      });
+    })();
+  </script>
+</body>
+</html>

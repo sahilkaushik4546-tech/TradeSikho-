@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Tutorial — How to Use TradeSikho</title>
+  <meta name="description" content="Step-by-step beginner guide on how to use TradeSikho's chart simulator, 3-step trade controls, AI Tutor, Risk Calculator, and mastery tests." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Crect x='7' y='16' width='4' height='8' rx='1' fill='%2310b981'/%3E%3Cline x1='9' y1='13' x2='9' y2='26' stroke='%2310b981' stroke-width='1.8'/%3E%3Crect x='14' y='11' width='4' height='9' rx='1' fill='%2334d399'/%3E%3Cline x1='16' y1='8' x2='16' y2='22' stroke='%2334d399' stroke-width='1.8'/%3E%3Crect x='21' y='6' width='4' height='10' rx='1' fill='%2310b981'/%3E%3Cline x1='23' y1='4' x2='23' y2='18' stroke='%2310b981' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">TradeSikho</span>
+      </a>
+
+      <nav class="flex items-center gap-2.5 lg:gap-4 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0">
+        <a href="/" class="text-slate-300 hover:text-white transition-colors">Home</a>
+        <a href="/workspace.html" class="text-slate-300 hover:text-white transition-colors">Workspace</a>
+        <a href="/tests.html" class="text-slate-300 hover:text-white transition-colors">Tests</a>
+        <a href="/tutorial.html" data-nav-tutorial class="text-slate-300 hover:text-white transition-colors">Full Tutorial</a>
+        <a href="/web-tutorial.html" class="text-emerald-400">Web Tutorial</a>
+        <a href="/about.html" class="text-slate-300 hover:text-white transition-colors">About</a>
+        <div id="nav-auth-container" class="flex items-center"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <!-- Header -->
+    <div class="animate-fade-up text-center space-y-3">
+      <span id="wt-badge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-xs font-semibold text-cyan-300">
+        Complete Website Walkthrough
+      </span>
+      <h1 id="wt-title" class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        How to Use This Website — Complete Beginner Guide
+      </h1>
+      <p id="wt-subtitle" class="max-w-2xl mx-auto text-sm sm:text-base text-slate-400">
+        Every page, button, chart line, and tool on TradeSikho explained in simple language.
+      </p>
+    </div>
+
+    <!-- Part 1: Home Page -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 sm:p-7 space-y-4 shadow-xl shadow-black/20">
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          Part 1
+        </span>
+        <span class="text-xs text-slate-500">index.html</span>
+      </div>
+      <h2 id="p1-title" class="text-xl font-extrabold text-white">Home Page — Language Toggle &amp; Quick Start</h2>
+      <p id="p1-desc" class="text-sm text-slate-300 leading-relaxed">
+        At the top right of every page, use the <strong>English | Hinglish</strong> pill toggle to switch the entire website—including the AI Tutor, Academy chapters, and buttons—into your preferred language. Click <strong>Start Practicing</strong> or any of the 3 Learning Flow cards to enter the Workspace, or pick a trending stock from the Market Movers board.
+      </p>
+      <div class="pt-1">
+        <a id="p1-cta" href="index.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+          Try This Now →
+        </a>
+      </div>
+    </section>
+
+    <!-- Part 2: Practice Workspace -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 sm:p-7 space-y-5 shadow-xl shadow-black/20">
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+          Part 2
+        </span>
+        <span class="text-xs text-slate-500">workspace.html</span>
+      </div>
+      <h2 id="p2-title" class="text-xl font-extrabold text-white">Practice Workspace — Every Button Explained</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-1.5">
+          <h3 id="p2-c1-title" class="text-sm font-bold text-cyan-300">1. Top Chart Toolbar</h3>
+          <p id="p2-c1-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Pick <strong>Blind Real Scenario 🎲</strong> (to test yourself without knowing the stock) or select from 20+ NSE stocks (Nifty 50, Reliance, HDFC Bank, TCS). Choose a timeframe (15m, 1H, 1D), and click <strong>▶ Play Live</strong> to watch candles tick forward automatically every 1.2 seconds.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-1.5">
+          <h3 id="p2-c2-title" class="text-sm font-bold text-emerald-400">2. Candlestick Chart, 20 EMA &amp; Volume</h3>
+          <p id="p2-c2-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong>Green candles</strong> mean price closed higher; <strong>Red candles</strong> mean price closed lower. The smooth <strong>Blue 20 EMA line</strong> shows the medium-term trend, while the bars at the bottom show <strong>Volume</strong> (buying/selling activity).
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-1.5">
+          <h3 id="p2-c3-title" class="text-sm font-bold text-amber-400">3. Guided 3-Step Control Bar</h3>
+          <p id="p2-c3-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong>Step 1:</strong> Choose your trade logic (e.g., Support Bounce). <strong>Step 2:</strong> Click <strong>Auto Safe SL</strong> to set a safe Stop-Loss and pick Quantity. <strong>Step 3:</strong> Click <strong>BUY (UP)</strong> or <strong>SELL (DOWN)</strong>—candles keep moving live with Blue Entry &amp; Red SL lines, showing Live Floating P&amp;L and a <strong>Close Trade &amp; Book P&amp;L</strong> button!
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-4 space-y-1.5">
+          <h3 id="p2-c4-title" class="text-sm font-bold text-purple-400">4. Right Multitask Panel (4 Tabs)</h3>
+          <p id="p2-c4-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong>AI Tutor:</strong> Ask any chart doubt in English or Hinglish. <strong>Notes:</strong> Save study notes synced to your account. <strong>Risk Calc:</strong> Calculate exact safe quantity from your capital &amp; SL points. <strong>Movers:</strong> Load Top Gainers &amp; Losers with one click.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <a id="p2-cta" href="workspace.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+          Try This Now →
+        </a>
+      </div>
+    </section>
+
+    <!-- Part 3: Tests & Full Tutorial -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 sm:p-7 space-y-4 shadow-xl shadow-black/20">
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+          Part 3
+        </span>
+        <span class="text-xs text-slate-500">tests.html &amp; tutorial.html</span>
+      </div>
+      <h2 id="p3-title" class="text-xl font-extrabold text-white">Tests (90% Pass Rule) &amp; Full 15-Chapter Tutorial</h2>
+      <p id="p3-desc" class="text-sm text-slate-300 leading-relaxed">
+        On the <strong>Tests</strong> page, you must score <strong>90% or higher</strong> in Test 1 to unlock Test 2 (and so on up to Test 4), across Easy, Medium, and High difficulty modes. On the <strong>Full Tutorial</strong> page, Chapters 1–5 are 100% Free with visual SVG diagrams, and Chapters 6–15 unlock with any Pro plan starting at ₹149/month.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a id="p3-cta-tests" href="tests.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors">
+          Try Tests Now →
+        </a>
+        <a id="p3-cta-tutorial" href="tutorial.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm border border-slate-700 transition-colors">
+          Open Full Tutorial →
+        </a>
+      </div>
+    </section>
+    <!-- Part 4: Account Control & Feedback Policy -->
+    <section class="rounded-2xl bg-slate-900/75 border border-cyan-500/30 p-6 sm:p-7 space-y-3 shadow-xl shadow-black/20">
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+          Part 4
+        </span>
+      </div>
+      <h2
+        class="text-lg sm:text-xl font-extrabold text-white"
+        data-en="Account Control, Logout &amp; Permanent Deletion"
+        data-hi="Account Control, Logout aur Permanent Account Delete"
+      >
+        Account Control, Logout &amp; Permanent Deletion
+      </h2>
+      <p
+        class="text-xs sm:text-sm text-slate-300 leading-relaxed"
+        data-en="You own your learning data. Visit your Profile page anytime to securely log out of your session, or click 'Delete Account Permanently' to erase your account and all saved records after selecting a quick feedback reason to help us improve TradeSikho."
+        data-hi="Aapke saare practice records par aapka poora control hai. Aap jab chahein Profile page par jakar Logout kar sakte hain, ya 'Delete Account Permanently' par click karke aur ek quick feedback reason chunkar apna account aur saara data hamesha ke liye delete kar sakte hain."
+      >
+        You own your learning data. Visit your Profile page anytime to securely log out of your session, or click 'Delete Account Permanently' to erase your account and all saved records after selecting a quick feedback reason to help us improve TradeSikho.
+      </p>
+      <div class="pt-1">
+        <a href="/profile.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-cyan-400 hover:text-cyan-300" data-en="Open Profile &amp; Account Settings →" data-hi="Profile aur Account Settings Kholein →">
+          Open Profile &amp; Account Settings →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mandatory Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-xs sm:text-sm text-slate-400">
+        Disclaimer: Strictly for educational and virtual practice purposes only. Not SEBI-registered financial advice. Real market trading involves financial risk.
+        <button type="button" class="open-terms-btn ml-2 text-emerald-400 hover:text-emerald-300 underline font-semibold">Terms &amp; Disclaimer</button>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      const Auth = window.TradeSikhoAuth;
+
+      const WT_I18N = {
+        en: {
+          badge: 'Complete Website Walkthrough',
+          title: 'How to Use This Website — Complete Beginner Guide',
+          subtitle: 'Every page, button, chart line, and tool on TradeSikho explained in simple language.',
+          p1Title: 'Home Page — Language Toggle & Quick Start',
+          p1Desc:
+            'At the top right of every page, use the <strong>English | Hinglish</strong> pill toggle to switch the entire website—including the AI Tutor, Academy chapters, and buttons—into your preferred language. Click <strong>Start Practicing</strong> or any of the 3 Learning Flow cards to enter the Workspace, or pick a trending stock from the Market Movers board.',
+          p2Title: 'Practice Workspace — Every Button Explained',
+          p2c1Title: '1. Top Chart Toolbar',
+          p2c1Desc:
+            'Pick <strong>Blind Real Scenario 🎲</strong> (to test yourself without knowing the stock) or select from 20+ NSE stocks (Nifty 50, Reliance, HDFC Bank, TCS). Choose a timeframe (15m, 1H, 1D), and click <strong>▶ Play Live</strong> to watch candles tick forward automatically every 1.2 seconds.',
+          p2c2Title: '2. Candlestick Chart, 20 EMA & Volume',
+          p2c2Desc:
+            '<strong>Green candles</strong> mean price closed higher; <strong>Red candles</strong> mean price closed lower. The smooth <strong>Blue 20 EMA line</strong> shows the medium-term trend, while the bars at the bottom show <strong>Volume</strong> (buying/selling activity).',
+          p2c3Title: '3. Guided 3-Step Control Bar',
+          p2c3Desc:
+            '<strong>Step 1:</strong> Choose your trade logic (e.g., Support Bounce). <strong>Step 2:</strong> Click <strong>Auto Safe SL</strong> to set a safe Stop-Loss and pick Quantity. <strong>Step 3:</strong> Click <strong>BUY (UP)</strong> or <strong>SELL (DOWN)</strong>—candles keep moving live with Blue Entry & Red SL lines, showing Live Floating P&L and a <strong>Close Trade & Book P&L</strong> button!',
+          p2c4Title: '4. Right Multitask Panel (4 Tabs)',
+          p2c4Desc:
+            '<strong>AI Tutor:</strong> Ask any chart doubt in English or Hinglish. <strong>Notes:</strong> Save study notes synced to your account. <strong>Risk Calc:</strong> Calculate exact safe quantity from your capital & SL points. <strong>Movers:</strong> Load Top Gainers & Losers with one click.',
+          p3Title: 'Tests (90% Pass Rule) & Full 15-Chapter Tutorial',
+          p3Desc:
+            'On the <strong>Tests</strong> page, you must score <strong>90% or higher</strong> in Test 1 to unlock Test 2 (and so on up to Test 4), across Easy, Medium, and High difficulty modes. On the <strong>Full Tutorial</strong> page, Chapters 1–5 are 100% Free with visual SVG diagrams, and Chapters 6–15 unlock with any Pro plan starting at ₹149/month.',
+          tryNow: 'Try This Now →',
+          tryTests: 'Try Tests Now →',
+          openTutorial: 'Open Full Tutorial →',
+        },
+        hinglish: {
+          badge: 'Poori Website Kaise Use Karein',
+          title: 'TradeSikho Kaise Use Karein — Complete Beginner Guide',
+          subtitle: 'Website ka har page, button, chart line, aur tool bilkul aasaan bhasha mein samjhein.',
+          p1Title: 'Home Page — Language Toggle aur Quick Start',
+          p1Desc:
+            'Har page ke top right mein <strong>English | Hinglish</strong> toggle se aap poori website—AI Tutor, Academy chapters, aur buttons—apni pasand ki bhasha mein badal sakte hain. <strong>Start Practicing</strong> ya 3 Learning Flow cards par click karke Workspace mein jayein, ya Market Movers se koi trending stock chunein.',
+          p2Title: 'Practice Workspace — Har Button Ki Jaankari',
+          p2c1Title: '1. Top Chart Toolbar',
+          p2c1Desc:
+            '<strong>Blind Real Scenario 🎲</strong> chunein (bina stock ka naam jaane practice karne ke liye) ya 20+ NSE stocks (Nifty 50, Reliance, HDFC Bank, TCS) mein se select karein. Timeframe (15m, 1H, 1D) chunein aur <strong>▶ Play Live</strong> dabakar har 1.2 second mein live candles move hote dekhein.',
+          p2c2Title: '2. Candlestick Chart, 20 EMA aur Volume',
+          p2c2Desc:
+            '<strong>Green candles</strong> matlab price upar close hua; <strong>Red candles</strong> matlab price neeche close hua. <strong>Blue 20 EMA line</strong> trend dikhati hai, aur neeche ke bars <strong>Volume</strong> (buying/selling activity) dikhate hain.',
+          p2c3Title: '3. Guided 3-Step Control Bar',
+          p2c3Desc:
+            '<strong>Step 1:</strong> Apna trade logic chunein (jaise Support Bounce). <strong>Step 2:</strong> Safe Stop-Loss ke liye <strong>Auto Safe SL</strong> dabayein aur Quantity set karein. <strong>Step 3:</strong> <strong>BUY (UP)</strong> ya <strong>SELL (DOWN)</strong> dabayein—chart live chalta rahega Blue Entry aur Red SL line ke saath, aur aap kabhi bhi <strong>Close Trade & Book P&L</strong> kar sakte hain!',
+          p2c4Title: '4. Right Multitask Panel (4 Tabs)',
+          p2c4Desc:
+            '<strong>AI Tutor:</strong> English ya Hinglish mein koi bhi doubt poochein. <strong>Notes:</strong> Apne notes save karein. <strong>Risk Calc:</strong> Capital aur SL points se safe quantity nikalein. <strong>Movers:</strong> Ek click mein Top Gainers & Losers chart par load karein.',
+          p3Title: 'Tests (90% Pass Rule) aur Full 15-Chapter Tutorial',
+          p3Desc:
+            '<strong>Tests</strong> page par agla level unlock karne ke liye pichle test mein <strong>90% ya zyada</strong> score karna zaroori hai (Easy, Medium, High modes mein). <strong>Full Tutorial</strong> page par Chapters 1–5 bilkul Free hain visual diagrams ke saath, aur Chapters 6–15 ₹149/month se unlock hote hain.',
+          tryNow: 'Abhi Try Karein →',
+          tryTests: 'Tests Try Karein →',
+          openTutorial: 'Full Tutorial Kholein →',
+        },
+      };
+
+      function applyWebTutorialLanguage(lang) {
+        const c = WT_I18N[lang] || WT_I18N.en;
+        document.getElementById('wt-badge').textContent = c.badge;
+        document.getElementById('wt-title').textContent = c.title;
+        document.getElementById('wt-subtitle').textContent = c.subtitle;
+        document.getElementById('p1-title').textContent = c.p1Title;
+        document.getElementById('p1-desc').innerHTML = c.p1Desc;
+        document.getElementById('p1-cta').textContent = c.tryNow;
+        document.getElementById('p2-title').textContent = c.p2Title;
+        document.getElementById('p2-c1-title').textContent = c.p2c1Title;
+        document.getElementById('p2-c1-desc').innerHTML = c.p2c1Desc;
+        document.getElementById('p2-c2-title').textContent = c.p2c2Title;
+        document.getElementById('p2-c2-desc').innerHTML = c.p2c2Desc;
+        document.getElementById('p2-c3-title').textContent = c.p2c3Title;
+        document.getElementById('p2-c3-desc').innerHTML = c.p2c3Desc;
+        document.getElementById('p2-c4-title').textContent = c.p2c4Title;
+        document.getElementById('p2-c4-desc').innerHTML = c.p2c4Desc;
+        document.getElementById('p2-cta').textContent = c.tryNow;
+        document.getElementById('p3-title').textContent = c.p3Title;
+        document.getElementById('p3-desc').innerHTML = c.p3Desc;
+        document.getElementById('p3-cta-tests').textContent = c.tryTests;
+        document.getElementById('p3-cta-tutorial').textContent = c.openTutorial;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        applyWebTutorialLanguage(Auth ? Auth.getLanguage() : 'en');
+      });
+      window.addEventListener('tradesikho:lang-changed', (e) => {
+        applyWebTutorialLanguage(e.detail?.lang || 'en');
+      });
+    })();
+  </script>
+</body>
+</html>

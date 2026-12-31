@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               Int          @id @default(autoincrement())
+  name             String?      @db.VarChar(100)
+  email            String       @unique @db.VarChar(150)
+  passwordHash     String?      @map("password_hash")
+  authProvider     String       @default("LOCAL") @map("auth_provider") @db.VarChar(20)
+  avatarUrl        String?      @map("avatar_url")
+  role             String       @default("user") @db.VarChar(20)
+  isPro            Boolean      @default(false) @map("is_pro")
+  planTier         String       @default("free") @map("plan_tier") @db.VarChar(20)
+  planExpiresAt    DateTime?    @map("plan_expires_at")
+  virtualBalance   Decimal      @default(100000) @map("virtual_balance")
+  dailyTradesCount Int          @default(0) @map("daily_trades_count")
+  lastTradeDate    DateTime     @default(now()) @map("last_trade_date") @db.Date
+  createdAt        DateTime     @default(now()) @map("created_at")
+  trades           Trade[]
+  testResults      TestResult[]
+  note             Note?
+  payments         Payment[]
+
+  @@map("users")
+}
+
+model Trade {
+  id         Int      @id @default(autoincrement())
+  userId     Int?     @map("user_id")
+  strategy   String?  @db.VarChar(100)
+  direction  String?  @db.VarChar(10)
+  entryPrice Decimal? @map("entry_price")
+  stopLoss   Decimal? @map("stop_loss")
+  quantity   Int?
+  pnl        Decimal?
+  isWin      Boolean? @map("is_win")
+  createdAt  DateTime @default(now()) @map("created_at")
+  user       User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("trades")
+}
+
+model TestResult {
+  id             Int      @id @default(autoincrement())
+  userId         Int?     @map("user_id")
+  testNumber     Int      @default(1) @map("test_number")
+  topic          String?  @db.VarChar(100)
+  score          Int?
+  totalQuestions Int?     @map("total_questions")
+  percentage     Decimal?
+  createdAt      DateTime @default(now()) @map("created_at")
+  user           User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("test_results")
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @unique @map("user_id")
+  content   String?
+  updatedAt DateTime @default(now()) @map("updated_at")
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notes")
+}
+
+model Payment {
+  id             Int      @id @default(autoincrement())
+  userId         Int      @map("user_id")
+  orderId        String   @unique @map("order_id") @db.VarChar(80)
+  transactionRef String?  @map("transaction_ref") @db.VarChar(100)
+  planTier       String   @map("plan_tier") @db.VarChar(20)
+  amount         Int
+  paymentMethod  String?  @map("payment_method") @db.VarChar(30)
+  providerOrBank String?  @map("provider_or_bank") @db.VarChar(80)
+  maskedDetail   String?  @map("masked_detail") @db.VarChar(80)
+  status         String   @default("INITIATED") @db.VarChar(30)
+  failureReason  String?  @map("failure_reason")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  userEmail String   @map("user_email") @db.VarChar(150)
+  userName  String   @map("user_name") @db.VarChar(100)
+  reason    String
+  comments  String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("feedbacks")
+}
+
+model Chapter {
+  id            Int      @id @default(autoincrement())
+  testNumber    Int      @map("test_number")
+  chapterNumber Int      @map("chapter_number")
+  title         String   @db.VarChar(150)
+  summary       String
+  content       String
+  diagramType   String?  @map("diagram_type") @db.VarChar(80)
+  diagramData   Json?    @map("diagram_data")
+  translations  Json?
+  difficulty    String   @default("easy") @db.VarChar(20)
+  isPro         Boolean  @default(false) @map("is_pro")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@unique([testNumber, chapterNumber])
+  @@map("chapters")
+}

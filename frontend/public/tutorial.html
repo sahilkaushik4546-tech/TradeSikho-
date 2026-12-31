@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full Tutorial — 30-Chapter TradeSikho Academy</title>
+  <meta name="description" content="Master 30 institutional price-action &amp; risk management chapters in English &amp; Hinglish: Candlesticks, Market Structure, Engulfing, Triangles, Fakeouts, EMA, RSI Divergence &amp; Trading Psychology." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Crect x='7' y='16' width='4' height='8' rx='1' fill='%2310b981'/%3E%3Cline x1='9' y1='13' x2='9' y2='26' stroke='%2310b981' stroke-width='1.8'/%3E%3Crect x='14' y='11' width='4' height='9' rx='1' fill='%2334d399'/%3E%3Cline x1='16' y1='8' x2='16' y2='22' stroke='%2334d399' stroke-width='1.8'/%3E%3Crect x='21' y='6' width='4' height='10' rx='1' fill='%2310b981'/%3E%3Cline x1='23' y1='4' x2='23' y2='18' stroke='%2310b981' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .content-blurred {
+      filter: blur(20px);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased">
+  <!-- Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">TradeSikho</span>
+      </a>
+
+      <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0">
+        <a href="/" class="text-slate-300 hover:text-white transition-colors">Home</a>
+        <a href="/workspace.html" class="text-slate-300 hover:text-white transition-colors">Workspace</a>
+        <a href="/tests.html" class="text-slate-300 hover:text-white transition-colors">Tests</a>
+        <a href="/tutorial.html" data-nav-tutorial class="text-emerald-400">Full Tutorial</a>
+        <a href="/web-tutorial.html" class="text-slate-300 hover:text-white transition-colors hidden sm:inline">Web Tutorial</a>
+        <a href="/about.html" class="text-slate-300 hover:text-white transition-colors hidden sm:inline">About</a>
+        <div id="nav-auth-container" class="flex items-center"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Instant Blackout Security Curtain (Anti-Snipping Tool & Focus Loss) -->
+  <div
+    id="security-curtain"
+    class="hidden fixed inset-0 flex items-center justify-center p-4 cursor-pointer select-none"
+    style="z-index: 9999; background-color: #050811;"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-slate-900/90 border border-emerald-500/30 p-7 text-center space-y-4 shadow-2xl shadow-black">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2 id="shield-title" class="text-lg sm:text-xl font-extrabold text-white">
+        Content Hidden for Security — Click inside the page to resume reading
+      </h2>
+      <p id="shield-desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+        TradeSikho Academy materials are protected against screenshots, snipping tools, and unauthorized copying.
+      </p>
+      <span
+        id="resume-reading-btn"
+        class="inline-block px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20"
+      >
+        Click Anywhere to Resume
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Protected Tutorial Container -->
+  <main id="tutorial-protected-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-7 relative transition-all duration-200">
+    <!-- Stronger Diagonal Watermark Overlay -->
+    <div
+      id="tutorial-watermark"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-30 overflow-hidden select-none"
+    ></div>
+
+    <!-- Academy Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-800/80 pb-6">
+      <div>
+        <div
+          id="tut-header-badge"
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-semibold text-emerald-400 mb-2"
+          data-en="30-Chapter Institutional Trading Academy • Anti-Piracy Protected"
+          data-hi="30-Chapter Institutional Trading Academy • Anti-Piracy Protected"
+        >
+          30-Chapter Institutional Trading Academy • Anti-Piracy Protected
+        </div>
+        <h1
+          id="tut-header-title"
+          class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight"
+          data-en="Complete Price Action, Candlestick &amp; Risk Mastery"
+          data-hi="Complete Price Action, Candlestick aur Risk Mastery"
+        >
+          Complete Price Action, Candlestick &amp; Risk Mastery
+        </h1>
+        <p
+          id="tut-header-subtitle"
+          class="text-sm text-slate-400 mt-1"
+          data-en="Chapters 1–5 are 100% Free. Unlock Chapters 6–30 (Single Candles, Multi-Candle Patterns, Traps, EMA, RSI &amp; Psychology) starting at ₹149."
+          data-hi="Chapters 1–5 bilkul Free hain. Chapters 6–30 (Candlestick Patterns, Traps, EMA, RSI aur Psychology) unlock karein sirf ₹149 se."
+        >
+          Chapters 1–5 are 100% Free. Unlock Chapters 6–30 (Single Candles, Multi-Candle Patterns, Traps, EMA, RSI &amp; Psychology) starting at ₹149.
+        </p>
+      </div>
+      <a
+        id="tut-header-cta"
+        href="/workspace.html"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 transition-colors shrink-0"
+        data-en="Practice on Live Charts →"
+        data-hi="Live Charts Par Practice Karein →"
+      >
+        Practice on Live Charts →
+      </a>
+    </div>
+
+    <!-- Golden Rule: Practice Before Real Money Advisory Card -->
+    <section class="rounded-2xl bg-gradient-to-br from-amber-950/35 via-slate-900/90 to-emerald-950/25 border border-amber-500/40 p-5 sm:p-6 shadow-xl shadow-amber-500/10 space-y-3.5">
+      <div class="flex items-start gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </div>
+        <div class="space-y-2.5">
+          <h2
+            class="text-base sm:text-lg font-extrabold text-amber-300 leading-snug"
+            data-en="Golden Rule: Master Virtual Practice Before Risking Real Money"
+            data-hi="Golden Rule: Asli Paisa Lagane Se Pehle Virtual Practice Mein Pakke Banein"
+          >
+            Golden Rule: Master Virtual Practice Before Risking Real Money
+          </h2>
+          <p
+            class="text-xs sm:text-sm text-slate-200 leading-relaxed"
+            data-en="Do not invest real money in the live stock market until you complete at least 30 consecutive virtual trades following strict Risk Management (max 2% Stop-Loss per trade) with overall profitability, and pass all 4 mastery tests with 90%+."
+            data-hi="Jab tak aap virtual trading mein lagatar 30 trades tak strict Risk Management (2% Stop-Loss) follow karke profitable nahi hote aur saare 4 tests 90%+ se pass nahi karte, tab tak real stock market mein apna paisa na lagayein."
+          >
+            Do not invest real money in the live stock market until you complete at least 30 consecutive virtual trades following strict Risk Management (max 2% Stop-Loss per trade) with overall profitability, and pass all 4 mastery tests with 90%+.
+          </p>
+          <div class="rounded-xl bg-slate-950/75 border border-emerald-500/25 p-3.5">
+            <p
+              class="text-xs text-slate-300 leading-relaxed"
+              data-en="Important Reality Check: This website is strictly for learning and risk-free simulation. When you eventually step into the live market with real capital, remember that live trading involves real emotions (fear &amp; greed), slippage, brokerage taxes, and unavoidable small losses—losing small amounts is a normal part of trading, which is why strict Stop-Loss discipline is essential to protect your capital."
+              data-hi="Asli Market Ki Sacchai: Yeh website sirf aur sirf sikhne aur bina risk practice karne ke liye hai. Jab aap real paisa lekar live market mein utrenge, toh wahan asli emotions (dar aur lalach), brokerage charges, aur thoda-bahut loss bhi jhelna padega—chhote losses trading ka hissa hain, isliye hamesha Stop-Loss lagakar apni capital ko bachana sabse zaroori hai."
+            >
+              Important Reality Check: This website is strictly for learning and risk-free simulation. When you eventually step into the live market with real capital, remember that live trading involves real emotions (fear &amp; greed), slippage, brokerage taxes, and unavoidable small losses—losing small amounts is a normal part of trading, which is why strict Stop-Loss discipline is essential to protect your capital.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reading Progress + Module Filter Bar -->
+    <section class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1 flex-1">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-slate-300" data-en="Your Curriculum Progress" data-hi="Aapki Curriculum Progress">Your Curriculum Progress</span>
+            <span id="reading-progress-label" class="text-emerald-400 tabular-nums">0 / 30 Chapters Read</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
+            <div id="reading-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Filter Pills -->
+      <div id="module-filter-pills" class="flex flex-wrap items-center gap-2"></div>
+    </section>
+
+    <!-- Paywall Card (Visible Only for Free Non-Admin Users) -->
+    <div
+      id="tutorial-paywall-banner"
+      class="hidden rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900 to-amber-950/30 border border-amber-500/40 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-2xl shadow-amber-500/10"
+    >
+      <div class="space-y-1.5">
+        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          Pro Curriculum • Chapters 6–30
+        </span>
+        <h2
+          id="paywall-title"
+          class="text-xl sm:text-2xl font-extrabold text-white"
+          data-en="Unlock All 30 Institutional Chapters Starting at ₹149"
+          data-hi="Saare 30 Institutional Chapters Unlock Karein — Sirf ₹149 Se"
+        >
+          Unlock All 30 Institutional Chapters Starting at ₹149
+        </h2>
+        <p
+          id="paywall-subtitle"
+          class="text-xs sm:text-sm text-slate-300 max-w-2xl"
+          data-en="Master Single &amp; Multi-Candlestick Patterns, Chart Patterns, Fakeout Traps, Volume, 20/50/200 EMA, RSI Divergence &amp; Trading Psychology."
+          data-hi="Seekhein Single &amp; Multi-Candlestick Patterns, Chart Patterns, Fakeout Traps, Volume, 20/50/200 EMA, RSI Divergence aur Trading Psychology."
+        >
+          Master Single &amp; Multi-Candlestick Patterns, Chart Patterns, Fakeout Traps, Volume, 20/50/200 EMA, RSI Divergence &amp; Trading Psychology.
+        </p>
+      </div>
+      <button
+        id="unlock-tutorial-btn"
+        type="button"
+        class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shadow-xl shadow-amber-500/25 transition-all shrink-0"
+        data-en="Unlock All 30 Chapters (₹149) →"
+        data-hi="30 Chapters Unlock Karein (₹149) →"
+      >
+        Unlock All 30 Chapters (₹149) →
+      </button>
+    </div>
+
+    <!-- Main 2-Column Layout: Chapter Sidebar (Ch 1-30) + Dynamic Chapter Feed -->
+    <div class="grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-6 items-start">
+      <!-- Sticky Chapter Sidebar -->
+      <aside class="rounded-2xl bg-slate-900/75 border border-slate-800 p-4 lg:sticky lg:top-20 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-400" data-en="Chapters (1–30)" data-hi="Chapters (1–30)">Chapters (1–30)</h3>
+          <span id="sidebar-count-badge" class="text-[11px] text-slate-400">30 Total</span>
+        </div>
+        <div id="chapter-sidebar-list" class="max-h-[420px] lg:max-h-[68vh] overflow-y-auto space-y-1 pr-1"></div>
+      </aside>
+
+      <!-- Dynamic Chapters Feed -->
+      <section id="chapters-feed" class="space-y-6"></section>
+    </div>
+  </main>
+
+  <!-- Mandatory Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-xs sm:text-sm text-slate-400">
+        Disclaimer: Strictly for educational and virtual practice purposes only. Not SEBI-registered financial advice. Real market trading involves financial risk.
+        <button type="button" class="open-terms-btn ml-2 text-emerald-400 hover:text-emerald-300 underline font-semibold">Terms &amp; Disclaimer</button>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/chaptersData.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Auth = window.TradeSikhoAuth;
+      const Data = window.TradeSikhoChaptersData;
+      const READ_STORAGE_KEY = 'tradesikho_chapters_read';
+
+      const protectedEl = document.getElementById('tutorial-protected-content');
+      const shieldEl = document.getElementById('security-curtain');
+      const watermarkEl = document.getElementById('tutorial-watermark');
+      const unlockBanner = document.getElementById('tutorial-paywall-banner');
+      const unlockBtn = document.getElementById('unlock-tutorial-btn');
+      const filterPillsEl = document.getElementById('module-filter-pills');
+      const sidebarListEl = document.getElementById('chapter-sidebar-list');
+      const chaptersFeedEl = document.getElementById('chapters-feed');
+      const progressLabelEl = document.getElementById('reading-progress-label');
+      const progressBarEl = document.getElementById('reading-progress-bar');
+
+      let activeModuleFilter = 0; // 0 = All 30
+
+      function getReadSet() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(READ_STORAGE_KEY) || '[]');
+          return new Set(Array.isArray(arr) ? arr.map(Number) : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function saveReadSet(set) {
+        localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(Array.from(set)));
+      }
+
+      function updateProgressUI() {
+        const readSet = getReadSet();
+        const count = readSet.size;
+        const pct = Math.round((count / Data.CHAPTERS.length) * 100);
+        const isHi = Auth && Auth.getLanguage() === 'hinglish';
+        progressLabelEl.textContent = isHi
+          ? `${count} / 30 Chapters Padhe Gaye`
+          : `${count} / 30 Chapters Read`;
+        progressBarEl.style.width = `${pct}%`;
+      }
+
+      function hasProAccess() {
+        return Boolean(
+          Auth && ((Auth.isAdminUser && Auth.isAdminUser()) || Auth.getPlanTier() >= 1)
+        );
+      }
+
+      function renderWatermark() {
+        const user = Auth ? Auth.getUser() : null;
+        const identity = user && (user.email || user.name || user.id)
+          ? (user.email || user.name || user.id)
+          : 'Guest User';
+        const stamp = `${identity} • ${new Date().toLocaleString('en-IN')}`;
+        let html = '<div class="grid grid-cols-2 sm:grid-cols-3 gap-12 -rotate-12 scale-125 py-10">';
+        for (let i = 0; i < 24; i++) {
+          html += `<div class="text-xs sm:text-sm font-extrabold tracking-wider whitespace-nowrap" style="color: rgba(255, 255, 255, 0.08);">${stamp}</div>`;
+        }
+        html += '</div>';
+        watermarkEl.innerHTML = html;
+      }
+
+      function renderModulePills() {
+        const isHi = Auth && Auth.getLanguage() === 'hinglish';
+        const allLabel = isHi ? 'All 30 Chapters' : 'All (30)';
+        const pills = [{ id: 0, label: allLabel }].concat(
+          Data.MODULES.map((m) => ({ id: m.id, label: isHi ? m.hi : m.en }))
+        );
+
+        filterPillsEl.innerHTML = pills
+          .map((p) => {
+            const active = p.id === activeModuleFilter;
+            return `
+              <button
+                type="button"
+                data-mod-id="${p.id}"
+                class="mod-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                  active
+                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
+                    : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
+                }"
+              >
+                ${p.label}
+              </button>
+            `;
+          })
+          .join('');
+
+        filterPillsEl.querySelectorAll('.mod-filter-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeModuleFilter = Number(btn.getAttribute('data-mod-id'));
+            renderAll();
+          });
+        });
+      }
+
+      function renderAll() {
+        const langKey = Auth && Auth.getLanguage() === 'hinglish' ? 'hi' : 'en';
+        const isHi = langKey === 'hi';
+        const proUnlocked = hasProAccess();
+        const isAdmin = Boolean(Auth && Auth.isAdminUser && Auth.isAdminUser());
+        const readSet = getReadSet();
+
+        if (unlockBanner) {
+          unlockBanner.classList.toggle('hidden', proUnlocked);
+        }
+
+        renderModulePills();
+        updateProgressUI();
+
+        const visibleChapters = activeModuleFilter === 0
+          ? Data.CHAPTERS
+          : Data.CHAPTERS.filter((ch) => ch.moduleId === activeModuleFilter);
+
+        // Render Sidebar Navigation (Ch 1-30)
+        sidebarListEl.innerHTML = Data.CHAPTERS
+          .map((ch) => {
+            const copy = ch[langKey];
+            const unlocked = ch.isFree || proUnlocked;
+            const isRead = readSet.has(ch.id);
+            const icon = !unlocked ? '🔒' : isRead ? '✓' : '•';
+            const iconColor = !unlocked ? 'text-amber-400' : isRead ? 'text-emerald-400' : 'text-slate-500';
+            return `
+              <button
+                type="button"
+                data-jump-ch="${ch.id}"
+                class="sidebar-ch-btn w-full text-left px-2.5 py-2 rounded-lg text-xs hover:bg-slate-800/80 transition-colors flex items-start gap-2"
+              >
+                <span class="${iconColor} font-bold shrink-0">${icon}</span>
+                <span class="text-slate-300 leading-snug line-clamp-2"><strong class="text-white">${ch.id}.</strong> ${copy.title}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        sidebarListEl.querySelectorAll('.sidebar-ch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chId = Number(btn.getAttribute('data-jump-ch'));
+            const targetObj = Data.CHAPTERS.find((c) => c.id === chId);
+            if (activeModuleFilter !== 0 && targetObj && targetObj.moduleId !== activeModuleFilter) {
+              activeModuleFilter = 0;
+              renderAll();
+            }
+            const el = document.getElementById(`chapter-card-${chId}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+
+        // Render Chapters Feed
+        chaptersFeedEl.innerHTML = visibleChapters
+          .map((ch) => {
+            const copy = ch[langKey];
+            const unlocked = ch.isFree || proUnlocked;
+            const isRead = readSet.has(ch.id);
+
+            if (!unlocked) {
+              return `
+                <article id="chapter-card-${ch.id}" class="rounded-2xl bg-slate-900/60 border border-slate-800 p-6 space-y-3 relative overflow-hidden">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                      Chapter ${ch.id} • Pro 🔒
+                    </span>
+                    <span class="text-xs text-slate-500">${copy.module}</span>
+                  </div>
+                  <h2 class="text-lg font-extrabold text-white">${ch.id}. ${copy.title}</h2>
+                  <p class="text-xs text-slate-400 blur-[4px] select-none">${copy.summary} ${copy.psychology}</p>
+                  <button
+                    type="button"
+                    class="unlock-ch-btn px-4 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs font-bold text-amber-300 transition-colors"
+                  >
+                    ${isHi ? '₹149 Plan Se Unlock Karein →' : 'Unlock All 30 Chapters Starting at ₹149 →'}
+                  </button>
+                </article>
+              `;
+            }
+
+            const badgeLabel = ch.isFree
+              ? `Chapter ${ch.id} • Free`
+              : isAdmin
+              ? `Chapter ${ch.id} • Admin Access`
+              : `Chapter ${ch.id} • Pro Unlocked`;
+
+            return `
+              <article id="chapter-card-${ch.id}" class="rounded-2xl bg-slate-900/75 border border-slate-800 p-6 sm:p-7 space-y-5 shadow-xl shadow-black/20 scroll-mt-20">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      ${badgeLabel}
+                    </span>
+                    <span class="text-xs text-slate-400">${copy.module}</span>
+                  </div>
+                  <button
+                    type="button"
+                    data-mark-read="${ch.id}"
+                    class="mark-read-btn px-3 py-1 rounded-lg text-xs font-bold border transition-colors ${
+                      isRead
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                        : 'bg-slate-950 text-slate-300 border-slate-700 hover:border-emerald-500/40'
+                    }"
+                  >
+                    ${isRead ? (isHi ? '✓ Padh Liya' : '✓ Completed') : (isHi ? 'Mark as Read' : 'Mark as Read')}
+                  </button>
+                </div>
+
+                <h2 class="text-xl font-extrabold text-white">${ch.id}. ${copy.title}</h2>
+                <p class="text-sm text-slate-200 leading-relaxed">${copy.summary}</p>
+
+                <!-- Institutional Order-Flow Psychology -->
+                <div class="rounded-xl bg-slate-950/90 border border-cyan-500/30 p-4 space-y-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 block">
+                    ${isHi ? 'Buyer vs. Seller Psychology' : 'Market Psychology &amp; Order Flow'}
+                  </span>
+                  <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${copy.psychology}</p>
+                </div>
+
+                <!-- Trade Setup & Confirmation + When It Fails -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-4 space-y-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 block">
+                      ${isHi ? '✓ Entry, Confirmation &amp; Stop-Loss' : '✓ Exact Trade Setup &amp; Stop-Loss'}
+                    </span>
+                    <p class="text-xs text-slate-200 leading-relaxed">${copy.tradeSetup}</p>
+                  </div>
+                  <div class="rounded-xl bg-rose-500/10 border border-rose-500/25 p-4 space-y-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400 block">
+                      ${isHi ? '⚠ Kab Fail Hota Hai (When It Fails)' : '⚠ When This Pattern Fails'}
+                    </span>
+                    <p class="text-xs text-slate-200 leading-relaxed">${copy.whenItFails}</p>
+                  </div>
+                </div>
+
+                <!-- Custom Labeled SVG Diagram -->
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-4">
+                  ${ch.svgDiagram}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        chaptersFeedEl.querySelectorAll('.unlock-ch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            Auth.openProModal('Unlock all 30 institutional chapters of the TradeSikho Trading Academy starting at ₹149!');
+          });
+        });
+
+        chaptersFeedEl.querySelectorAll('.mark-read-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.getAttribute('data-mark-read'));
+            const set = getReadSet();
+            if (set.has(id)) set.delete(id);
+            else set.add(id);
+            saveReadSet(set);
+            renderAll();
+          });
+        });
+      }
+
+      // Anti-Screenshot Curtain helpers (temporarily disabled for screenshot testing)
+      function triggerShield() {
+        protectedEl.classList.add('content-blurred');
+        shieldEl.classList.remove('hidden');
+      }
+
+      function hideShield() {
+        protectedEl.classList.remove('content-blurred');
+        shieldEl.classList.add('hidden');
+      }
+
+      if (unlockBtn) {
+        unlockBtn.addEventListener('click', () => {
+          Auth.openProModal('Unlock all 30 institutional chapters of the TradeSikho Trading Academy starting at ₹149!');
+        });
+      }
+
+      window.addEventListener('tradesikho:pro-unlocked', renderAll);
+      window.addEventListener('tradesikho:auth-changed', () => {
+        renderWatermark();
+        renderAll();
+      });
+      window.addEventListener('tradesikho:lang-changed', renderAll);
+
+      renderWatermark();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

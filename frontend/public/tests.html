@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Tests — TradeSikho</title>
+  <meta name="description" content="Verify your stock market knowledge with TradeSikho's 90%-pass progressive trading mastery tests across Easy, Medium, and High difficulty levels." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Crect x='7' y='16' width='4' height='8' rx='1' fill='%2310b981'/%3E%3Cline x1='9' y1='13' x2='9' y2='26' stroke='%2310b981' stroke-width='1.8'/%3E%3Crect x='14' y='11' width='4' height='9' rx='1' fill='%2334d399'/%3E%3Cline x1='16' y1='8' x2='16' y2='22' stroke='%2334d399' stroke-width='1.8'/%3E%3Crect x='21' y='6' width='4' height='10' rx='1' fill='%2310b981'/%3E%3Cline x1='23' y1='4' x2='23' y2='18' stroke='%2310b981' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">TradeSikho</span>
+      </a>
+
+      <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium shrink-0">
+        <a href="/" class="text-slate-300 hover:text-white transition-colors">Home</a>
+        <a href="/workspace.html" class="text-slate-300 hover:text-white transition-colors">Workspace</a>
+        <a href="/tests.html" class="text-emerald-400">Tests</a>
+        <a href="/tutorial.html" data-nav-tutorial class="text-slate-300 hover:text-white transition-colors hidden sm:inline">Full Tutorial</a>
+        <a href="/web-tutorial.html" class="text-slate-300 hover:text-white transition-colors hidden md:inline">Web Tutorial</a>
+        <a href="/about.html" class="text-slate-300 hover:text-white transition-colors hidden md:inline">About</a>
+        <div id="nav-auth-container" class="flex items-center"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <!-- Page Header -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-xs font-semibold text-amber-400 mb-2">
+          4 Progressive Tests
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Interactive Trading Tests &amp; Marks</h1>
+        <p id="tests-page-subtitle" class="text-sm text-slate-400 mt-1">
+          Test your chart reading, support-resistance, risk management, and indicator knowledge.
+        </p>
+      </div>
+      <a
+        href="/workspace.html"
+        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm font-semibold text-slate-200 transition-colors shrink-0"
+      >
+        Back to Workspace
+      </a>
+    </div>
+
+    <!-- Difficulty Mode Selector -->
+    <section aria-label="Difficulty Mode Selector" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-900/60 border border-slate-800/80 px-4 py-3">
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Difficulty Mode:</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          data-difficulty="easy"
+          data-required-tier="0"
+          class="difficulty-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20"
+        >
+          Easy (Free / 1M+)
+        </button>
+        <button
+          type="button"
+          data-difficulty="medium"
+          data-required-tier="2"
+          class="difficulty-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-950 text-slate-300 border border-slate-800 hover:border-cyan-500/40"
+        >
+          Medium 🔒 (2M+ Plan)
+        </button>
+        <button
+          type="button"
+          data-difficulty="high"
+          data-required-tier="3"
+          class="difficulty-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-950 text-slate-300 border border-slate-800 hover:border-amber-500/40"
+        >
+          High 🔒 (3M Plan)
+        </button>
+      </div>
+    </section>
+
+    <!-- Test Selector Bar (4 Progressive Tests) -->
+    <section aria-label="Test Selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <button
+        type="button"
+        data-test-number="1"
+        class="test-selector-btn text-left rounded-2xl p-4 border transition-all bg-slate-900 border-emerald-500/60 shadow-lg shadow-emerald-500/10"
+      >
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Test 1</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Free</span>
+        </div>
+        <p class="text-sm font-bold text-white">Candlesticks</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Basics &amp; patterns</p>
+      </button>
+
+      <button
+        type="button"
+        data-test-number="2"
+        class="test-selector-btn text-left rounded-2xl p-4 border transition-all bg-slate-900/60 border-slate-800 hover:border-slate-700"
+      >
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Test 2</span>
+          <span data-lock-for="2" class="test-lock-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Score 90%+ in Test 1 to Unlock</span>
+        </div>
+        <p class="text-sm font-bold text-white">Support &amp; Resistance</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Zones &amp; breakouts</p>
+      </button>
+
+      <button
+        type="button"
+        data-test-number="3"
+        class="test-selector-btn text-left rounded-2xl p-4 border transition-all bg-slate-900/60 border-slate-800 hover:border-slate-700"
+      >
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Test 3</span>
+          <span data-lock-for="3" class="test-lock-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Score 90%+ in Test 2 to Unlock</span>
+        </div>
+        <p class="text-sm font-bold text-white">Risk Management</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">SL &amp; position sizing</p>
+      </button>
+
+      <button
+        type="button"
+        data-test-number="4"
+        class="test-selector-btn text-left rounded-2xl p-4 border transition-all bg-slate-900/60 border-slate-800 hover:border-slate-700"
+      >
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Test 4</span>
+          <span data-lock-for="4" class="test-lock-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">Score 90%+ in Test 3 to Unlock</span>
+        </div>
+        <p class="text-sm font-bold text-white">Indicators &amp; Trends</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">MA, RSI &amp; trendlines</p>
+      </button>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="rounded-2xl bg-slate-900/70 border border-slate-800/90 p-5 sm:p-7 shadow-xl shadow-black/20">
+      <!-- Active Test Title -->
+      <div class="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-800/80">
+        <div>
+          <h2 id="active-test-title" class="text-lg font-bold text-white">Test 1: Candlesticks</h2>
+          <p id="active-test-subtitle" class="text-xs text-slate-400">Answer all MCQs below and click Submit Test.</p>
+        </div>
+      </div>
+
+      <!-- Test Chapters List (Loaded from Backend by testId) -->
+      <div id="test-chapters-panel" class="mb-5 rounded-xl bg-slate-950/75 border border-slate-800 p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400">Chapters Covered in This Test</h3>
+          <span id="test-chapters-count" class="text-[11px] text-slate-400"></span>
+        </div>
+        <p id="test-chapters-status" class="text-xs text-slate-400">Loading chapters...</p>
+        <div id="test-chapters-list" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="quiz-loading" class="py-10 text-center space-y-3">
+        <div class="w-8 h-8 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm text-slate-400">Loading questions from backend...</p>
+      </div>
+
+      <!-- Error / Locked State -->
+      <div id="quiz-error" class="hidden py-8 text-center space-y-4">
+        <p id="quiz-error-msg" class="text-sm text-rose-400">
+          Could not load questions from http://localhost:5000/api/questions.
+        </p>
+        <div class="flex items-center justify-center gap-3">
+          <button
+            id="retry-questions-btn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition-colors"
+          >
+            Retry
+          </button>
+          <button
+            id="unlock-from-error-btn"
+            type="button"
+            class="hidden px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-bold transition-all"
+          >
+            Upgrade ₹149
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Form -->
+      <form id="quiz-form" class="hidden space-y-6">
+        <div id="questions-container" class="space-y-6"></div>
+
+        <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p id="quiz-progress-text" class="text-xs text-slate-400">
+            Select an option for each question before submitting.
+          </p>
+          <button
+            id="submit-quiz-btn"
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-50 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all"
+          >
+            Submit Test
+          </button>
+        </div>
+      </form>
+
+      <!-- Scorecard Section (shown after submit) -->
+      <div id="scorecard-section" class="hidden space-y-6">
+        <div class="rounded-2xl bg-slate-950 border border-slate-800 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="space-y-1">
+            <span id="scorecard-status-badge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white pt-1">Your Test Scorecard</h2>
+            <p id="scorecard-summary" class="text-xs sm:text-sm text-slate-400"></p>
+          </div>
+
+          <div class="flex items-center gap-6 shrink-0">
+            <div class="text-center">
+              <span class="block text-xs text-slate-400">Marks</span>
+              <span id="scorecard-marks" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">0 / 0</span>
+            </div>
+            <div class="h-10 w-px bg-slate-800"></div>
+            <div class="text-center">
+              <span class="block text-xs text-slate-400">Percentage</span>
+              <span id="scorecard-percentage" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pass / Fail Action Banner -->
+        <div id="result-action-banner" class="hidden rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p id="result-banner-text" class="text-xs sm:text-sm font-bold"></p>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button
+              id="retake-test-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold border border-slate-700 transition-colors"
+            >
+              Retake Test (Load Brand-New Questions) 🔄
+            </button>
+            <button
+              id="next-test-btn"
+              type="button"
+              class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-emerald-500/20 transition-all"
+            >
+              Start Next Test →
+            </button>
+          </div>
+        </div>
+
+        <!-- Question-by-Question Review (or 100% Perfect Score!) -->
+        <div id="review-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- Past Test Scores Table -->
+    <section class="rounded-2xl bg-slate-900/70 border border-slate-800/90 p-5 sm:p-6 shadow-xl shadow-black/20">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">Past Test Scores</h2>
+          <p class="text-xs text-slate-400">History of your submitted tests</p>
+        </div>
+        <button
+          id="refresh-results-btn"
+          type="button"
+          class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
+        >
+          Refresh
+        </button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+              <th class="py-3 px-3">TEST NAME / #</th>
+              <th class="py-3 px-3">DATE &amp; TIME</th>
+              <th class="py-3 px-3">MARKS</th>
+              <th class="py-3 px-3">PERCENTAGE</th>
+              <th class="py-3 px-3">STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="past-results-body" class="divide-y divide-slate-800/70 text-slate-300">
+            <tr>
+              <td colspan="5" class="py-6 text-center text-xs text-slate-500">Loading past test scores...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mandatory Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-6 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="text-xs sm:text-sm text-slate-400">
+        Disclaimer: Strictly for educational and virtual practice purposes only. Not SEBI-registered financial advice. Real market trading involves financial risk.
+        <button type="button" class="open-terms-btn ml-2 text-emerald-400 hover:text-emerald-300 underline font-semibold">Terms &amp; Disclaimer</button>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const Auth = window.TradeSikhoAuth;
+      const API_BASE = Auth.API_BASE;
+
+      const TEST_META = {
+        1: { name: 'Test 1: Candlesticks', isPro: false },
+        2: { name: 'Test 2: Support & Resistance', isPro: true },
+        3: { name: 'Test 3: Risk Management', isPro: true },
+        4: { name: 'Test 4: Indicators & Trends', isPro: true },
+      };
+
+      const PASSED_TESTS_KEY = 'tradesikho_passed_tests';
+      const PASS_PERCENTAGE = 90;
+
+      let activeTestNumber = 1;
+      let activeDifficulty = 'easy';
+      let currentQuestions = [];
+      let lastSubmittedAnswers = {};
+      let passedTests = loadPassedTestsFromStorage();
+
+      const el = {
+        difficultyPills: document.querySelectorAll('.difficulty-pill'),
+        selectorBtns: document.querySelectorAll('.test-selector-btn'),
+        lockBadges: document.querySelectorAll('.test-lock-badge'),
+        activeTestTitle: document.getElementById('active-test-title'),
+
+        quizLoading: document.getElementById('quiz-loading'),
+        quizError: document.getElementById('quiz-error'),
+        quizErrorMsg: document.getElementById('quiz-error-msg'),
+        retryQuestionsBtn: document.getElementById('retry-questions-btn'),
+        unlockFromErrorBtn: document.getElementById('unlock-from-error-btn'),
+
+        quizForm: document.getElementById('quiz-form'),
+        questionsContainer: document.getElementById('questions-container'),
+        submitQuizBtn: document.getElementById('submit-quiz-btn'),
+
+        scorecardSection: document.getElementById('scorecard-section'),
+        scorecardBadge: document.getElementById('scorecard-status-badge'),
+        scorecardSummary: document.getElementById('scorecard-summary'),
+        scorecardMarks: document.getElementById('scorecard-marks'),
+        scorecardPercentage: document.getElementById('scorecard-percentage'),
+        resultActionBanner: document.getElementById('result-action-banner'),
+        resultBannerText: document.getElementById('result-banner-text'),
+        nextTestBtn: document.getElementById('next-test-btn'),
+        reviewContainer: document.getElementById('review-container'),
+        retakeTestBtn: document.getElementById('retake-test-btn'),
+
+        pastResultsBody: document.getElementById('past-results-body'),
+        refreshResultsBtn: document.getElementById('refresh-results-btn'),
+      };
+
+      function loadPassedTestsFromStorage() {
+        try {
+          const raw = localStorage.getItem(PASSED_TESTS_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(arr) ? arr.map(Number) : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function savePassedTestsToStorage() {
+        localStorage.setItem(PASSED_TESTS_KEY, JSON.stringify(Array.from(passedTests)));
+      }
+
+      function isTestUnlocked(testNum) {
+        if (Auth && Auth.isAdminUser && Auth.isAdminUser()) return true;
+        if (testNum <= 1) return true;
+        return passedTests.has(testNum - 1);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function updateDifficultyUI() {
+        const tier = Auth.getPlanTier();
+
+        el.difficultyPills.forEach((pill) => {
+          const diff = pill.getAttribute('data-difficulty');
+          const reqTier = Number(pill.getAttribute('data-required-tier') || 0);
+          const unlocked = tier >= reqTier;
+          const isActive = diff === activeDifficulty;
+
+          if (diff === 'easy') {
+            pill.textContent = 'Easy (Free / 1M+)';
+          } else if (diff === 'medium') {
+            pill.textContent = unlocked ? 'Medium ✓ (2M+ Plan)' : 'Medium 🔒 (2M+ Plan)';
+          } else if (diff === 'high') {
+            pill.textContent = unlocked ? 'High ✓ (3M Plan)' : 'High 🔒 (3M Plan)';
+          }
+
+          if (isActive) {
+            pill.className =
+              'difficulty-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20';
+          } else if (!unlocked) {
+            pill.className =
+              'difficulty-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-950/70 text-slate-400 border border-slate-800 hover:border-amber-500/40';
+          } else {
+            pill.className =
+              'difficulty-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-950 text-slate-200 border border-slate-700 hover:border-emerald-500/40';
+          }
+        });
+      }
+
+      function updateTestSelectorUI() {
+        const isPro = Auth.isProUser();
+
+        el.lockBadges.forEach((badge) => {
+          const num = Number(badge.getAttribute('data-lock-for'));
+          const prevPassed = isTestUnlocked(num);
+
+          if (!prevPassed) {
+            badge.textContent = `Score 90%+ in Test ${num - 1} to Unlock`;
+            badge.className =
+              'test-lock-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          } else if (TEST_META[num]?.isPro && !isPro) {
+            badge.textContent = 'Pro 🔒';
+            badge.className =
+              'test-lock-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
+          } else {
+            badge.textContent = passedTests.has(num) ? 'Passed ✓' : 'Unlocked ✓';
+            badge.className =
+              'test-lock-badge text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+          }
+        });
+
+        el.selectorBtns.forEach((btn) => {
+          const num = Number(btn.getAttribute('data-test-number'));
+          const isActive = num === activeTestNumber;
+          const unlocked = isTestUnlocked(num);
+
+          if (!unlocked) {
+            btn.className =
+              'test-selector-btn text-left rounded-2xl p-4 border transition-all bg-slate-900/35 border-slate-800/70 opacity-75 cursor-not-allowed';
+          } else if (isActive) {
+            btn.className =
+              'test-selector-btn text-left rounded-2xl p-4 border transition-all bg-slate-900 border-emerald-500/60 shadow-lg shadow-emerald-500/10';
+          } else {
+            btn.className =
+              'test-selector-btn text-left rounded-2xl p-4 border transition-all bg-slate-900/60 border-slate-800 hover:border-slate-700';
+          }
+        });
+
+        el.activeTestTitle.textContent = TEST_META[activeTestNumber]?.name || `Test ${activeTestNumber}`;
+      }
+
+      async function loadTestChapters(testId) {
+        const statusEl = document.getElementById('test-chapters-status');
+        const listEl = document.getElementById('test-chapters-list');
+        const countEl = document.getElementById('test-chapters-count');
+        if (!statusEl || !listEl) return;
+
+        statusEl.textContent = `Loading chapters for Test ${testId}...`;
+        statusEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        listEl.innerHTML = '';
+        if (countEl) countEl.textContent = '';
+
+        try {
+          const res = await fetch(`${API_BASE}/api/chapters?testId=${encodeURIComponent(testId)}&t=${Date.now()}`, {
+            headers: Auth.getAuthHeaders(),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (Auth.handleAuthFailure && Auth.handleAuthFailure(res, data)) return;
+
+          if (!res.ok) {
+            throw new Error(data.error || data.message || `HTTP ${res.status}`);
+          }
+
+          const chapters = Array.isArray(data) ? data : data.chapters || [];
+          if (chapters.length === 0) {
+            statusEl.textContent = `No chapters found for Test ${testId} yet.`;
+            statusEl.classList.remove('hidden');
+            if (countEl) countEl.textContent = '0 Chapters';
+            return;
+          }
+
+          if (countEl) countEl.textContent = `${chapters.length} Chapter${chapters.length === 1 ? '' : 's'}`;
+          statusEl.classList.add('hidden');
+          listEl.innerHTML = chapters
+            .map((ch, idx) => {
+              const title = ch.title || ch.name || `Chapter ${ch.chapterNumber || idx + 1}`;
+              const desc = ch.description || ch.summary || '';
+              return `
+                <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-2.5">
+                  <div class="text-xs font-bold text-white">${escapeHtml(title)}</div>
+                  ${desc ? `<p class="text-[11px] text-slate-400 mt-0.5 line-clamp-2">${escapeHtml(desc)}</p>` : ''}
+                </div>
+              `;
+            })
+            .join('');
+          listEl.classList.remove('hidden');
+        } catch (_) {
+          statusEl.textContent = `Could not load chapters for Test ${testId}.`;
+          statusEl.classList.remove('hidden');
+          if (countEl) countEl.textContent = '';
+        }
+      }
+
+      async function loadQuestions(testNumber = activeTestNumber) {
+        activeTestNumber = Number(testNumber);
+        updateTestSelectorUI();
+        loadTestChapters(activeTestNumber);
+
+        el.quizLoading.classList.remove('hidden');
+        el.quizError.classList.add('hidden');
+        el.unlockFromErrorBtn.classList.add('hidden');
+        el.quizForm.classList.add('hidden');
+        el.scorecardSection.classList.add('hidden');
+
+        try {
+          const langParam = Auth.getLanguage() === 'hinglish' ? 'Hinglish' : 'English';
+          const res = await fetch(`${API_BASE}/api/questions?testId=${activeTestNumber}&testNumber=${activeTestNumber}&difficulty=${activeDifficulty}&language=${langParam}&t=${Date.now()}`, {
+            headers: Auth.getAuthHeaders(),
+          });
+
+          const data = await res.json().catch(() => ({}));
+
+          if (Auth.isFreeLimitResponse(res, data)) {
+            el.quizLoading.classList.add('hidden');
+            el.quizError.classList.remove('hidden');
+            el.quizErrorMsg.textContent =
+              data.error || data.message || `${TEST_META[activeTestNumber].name} is a Pro test. Unlock TradeSikho Pro for ₹149 to access all 4 tests!`;
+            el.unlockFromErrorBtn.classList.remove('hidden');
+            Auth.openProModal(el.quizErrorMsg.textContent);
+            return;
+          }
+
+          if (!res.ok) {
+            throw new Error(data.error || data.message || `HTTP ${res.status}`);
+          }
+
+          const questions = Array.isArray(data) ? data : data.questions || [];
+          if (questions.length === 0) {
+            throw new Error('No questions returned from the server.');
+          }
+
+          currentQuestions = questions;
+          renderQuestions(questions);
+          el.quizLoading.classList.add('hidden');
+          el.quizForm.classList.remove('hidden');
+        } catch (err) {
+          el.quizLoading.classList.add('hidden');
+          el.quizError.classList.remove('hidden');
+          el.quizErrorMsg.textContent = `Could not load questions from ${API_BASE}/api/questions?testNumber=${activeTestNumber} (${err.message}).`;
+        }
+      }
+
+      const ENGLISH_QUESTION_TRANSLATIONS = {
+        101: {
+          question: 'In a bullish green candlestick, where is the closing price relative to the opening price?',
+          options: ['Below the opening price', 'Above the opening price', 'Always exactly equal', 'Below the low price'],
+        },
+        102: {
+          question: 'What do the thin upper and lower lines (wicks/shadows) on a candlestick show?',
+          options: ['Only the closing price', 'The highest and lowest prices reached during that time period', 'Brokerage charges', 'Next day opening price'],
+        },
+        103: {
+          question: 'What does a Doji candlestick signal?',
+          options: ['Strong one-sided buying', 'Indecision (equilibrium) between buyers and sellers', 'Guaranteed upper circuit', 'Market is about to close'],
+        },
+        104: {
+          question: 'How is an uptrend identified in market structure?',
+          options: ['Lower Highs and Lower Lows', 'Higher Highs and Higher Lows', 'Only flat horizontal candles', 'Only red candles'],
+        },
+        105: {
+          question: 'What does a Hammer candle forming at support after a downtrend indicate?',
+          options: ['Sellers pushed down, but buyers rejected lower prices and pulled it back up', 'There are no buyers in the market', 'Volume is zero', 'Trend will always stay sideways'],
+        },
+        106: {
+          question: 'Where does a Shooting Star candle most commonly appear?',
+          options: ['At the top of an uptrend near resistance', 'At the bottom of a downtrend', 'Only in the middle of a 1-minute chart', 'On a market holiday'],
+        },
+      };
+
+      function getLocalizedQuestion(q) {
+        if (Auth.getLanguage() === 'en' && ENGLISH_QUESTION_TRANSLATIONS[q.id]) {
+          const tr = ENGLISH_QUESTION_TRANSLATIONS[q.id];
+          return { ...q, question: tr.question, options: tr.options };
+        }
+        return q;
+      }
+
+      function renderQuestions(questions) {
+        el.questionsContainer.innerHTML = '';
+
+        questions.forEach((rawQ, idx) => {
+          const q = getLocalizedQuestion(rawQ);
+          const qId = q.id ?? idx + 1;
+          const card = document.createElement('div');
+          card.className = 'rounded-xl bg-slate-950/80 border border-slate-800 p-4 sm:p-5 space-y-3';
+
+          const topicHtml = q.topic
+            ? `<span class="text-[10px] uppercase tracking-wider font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">${escapeHtml(q.topic)}</span>`
+            : '';
+
+          const optionsHtml = (q.options || [])
+            .map((opt, optIdx) => {
+              const letter = String.fromCharCode(65 + optIdx);
+              return `
+                <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/70 border border-slate-800 hover:border-emerald-500/40 cursor-pointer transition-colors">
+                  <input
+                    type="radio"
+                    name="question_${escapeHtml(qId)}"
+                    value="${optIdx}"
+                    class="mt-0.5 accent-emerald-500"
+                    required
+                  />
+                  <span class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <strong class="text-emerald-400 mr-1.5">${letter}.</strong>${escapeHtml(opt)}
+                  </span>
+                </label>
+              `;
+            })
+            .join('');
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-400">Question ${idx + 1}</span>
+              ${topicHtml}
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-white leading-relaxed">${escapeHtml(q.question)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              ${optionsHtml}
+            </div>
+          `;
+
+          el.questionsContainer.appendChild(card);
+        });
+      }
+
+      async function handleSubmitQuiz(e) {
+        e.preventDefault();
+
+        const answers = {};
+        currentQuestions.forEach((q, idx) => {
+          const qId = q.id ?? idx + 1;
+          const selected = el.quizForm.querySelector(`input[name="question_${qId}"]:checked`);
+          if (selected) {
+            answers[qId] = Number(selected.value);
+          }
+        });
+        lastSubmittedAnswers = answers;
+
+        el.submitQuizBtn.disabled = true;
+        el.submitQuizBtn.textContent = 'Submitting...';
+
+        try {
+          const res = await fetch(`${API_BASE}/api/tests/submit`, {
+            method: 'POST',
+            headers: Auth.getAuthHeaders({ 'Content-Type': 'application/json' }),
+            body: JSON.stringify({
+              testNumber: activeTestNumber,
+              difficulty: activeDifficulty,
+              answers,
+              language: Auth.getLanguage() === 'hinglish' ? 'Hinglish' : 'English',
+            }),
+          });
+
+          const result = await res.json().catch(() => ({}));
+
+          if (Auth.isFreeLimitResponse(res, result)) {
+            Auth.openProModal(result.error || result.message);
+            return;
+          }
+
+          if (!res.ok) {
+            throw new Error(result.error || result.message || `HTTP ${res.status}`);
+          }
+
+          if (Auth && Auth.showToast) Auth.showToast('Saved to Database ✓');
+          renderScorecard(result);
+          loadPastResults();
+        } catch (err) {
+          alert(`Failed to submit test: ${err.message}. Make sure the backend server is running on ${API_BASE}.`);
+        } finally {
+          el.submitQuizBtn.disabled = false;
+          el.submitQuizBtn.textContent = 'Submit Test';
+        }
+      }
+
+      function normalizeReviewItems(result) {
+        // 1. Prefer full per-question breakdown from backend if provided
+        const fullList = result.details || result.results || result.breakdown || result.questions;
+        if (Array.isArray(fullList) && fullList.length > 0) {
+          return fullList.map((item, idx) => ({
+            questionNumber: idx + 1,
+            question: item.question || currentQuestions[idx]?.question || `Question ${idx + 1}`,
+            isCorrect: Boolean(item.isCorrect ?? item.correct),
+            yourAnswer: item.yourAnswer ?? item.selectedOption ?? item.userAnswer ?? '—',
+            correctAnswer: item.correctAnswer ?? item.rightAnswer ?? '—',
+            explanation: item.explanation || '',
+          }));
+        }
+
+        // 2. Otherwise build full per-question list by matching wrongAnswers against currentQuestions
+        const wrongList = Array.isArray(result.wrongAnswers) ? result.wrongAnswers : [];
+        const wrongById = new Map();
+        wrongList.forEach((w) => {
+          if (w.id !== undefined) wrongById.set(String(w.id), w);
+          if (w.question) wrongById.set(w.question, w);
+        });
+
+        return currentQuestions.map((q, idx) => {
+          const qId = q.id ?? idx + 1;
+          const wrongMatch = wrongById.get(String(qId)) || wrongById.get(q.question);
+          const chosenIdx = lastSubmittedAnswers[qId];
+          const chosenText =
+            chosenIdx !== undefined && Array.isArray(q.options) ? q.options[chosenIdx] : '—';
+
+          if (wrongMatch) {
+            return {
+              questionNumber: idx + 1,
+              question: q.question,
+              isCorrect: false,
+              yourAnswer: wrongMatch.yourAnswer ?? wrongMatch.selectedOption ?? chosenText,
+              correctAnswer: wrongMatch.correctAnswer ?? wrongMatch.rightAnswer ?? '—',
+              explanation: wrongMatch.explanation || 'Ask the AI Tutor in the Workspace for a detailed breakdown of this concept.',
+            };
+          }
+
+          return {
+            questionNumber: idx + 1,
+            question: q.question,
+            isCorrect: true,
+            yourAnswer: chosenText,
+            correctAnswer: chosenText,
+            explanation: q.explanation || '',
+          };
+        });
+      }
+
+      function renderScorecard(result) {
+        el.quizForm.classList.add('hidden');
+        el.scorecardSection.classList.remove('hidden');
+
+        const totalQuestions = Number(result.totalQuestions ?? result.total ?? currentQuestions.length);
+        const score = Number(result.score ?? result.marks ?? 0);
+        const percentage =
+          result.percentage !== undefined
+            ? Math.round(Number(result.percentage))
+            : totalQuestions > 0
+            ? Math.round((score / totalQuestions) * 100)
+            : 0;
+        const passed = percentage >= PASS_PERCENTAGE;
+
+        if (passed) {
+          passedTests.add(activeTestNumber);
+          savePassedTestsToStorage();
+          function applyTestsLanguage(lang) {
+        const sub = document.getElementById('tests-page-subtitle');
+        if (sub) {
+          sub.textContent =
+            lang === 'hinglish'
+              ? 'Apni chart reading, support-resistance, risk management, aur indicators knowledge test karein.'
+              : 'Test your chart reading, support-resistance, risk management, and indicator knowledge.';
+        }
+      }
+
+      window.addEventListener('tradesikho:lang-changed', (e) => {
+        applyTestsLanguage(e.detail?.lang || 'en');
+        if (currentQuestions.length > 0 && !el.quizForm.classList.contains('hidden')) {
+          renderQuestions(currentQuestions);
+        }
+      });
+      applyTestsLanguage(Auth.getLanguage());
+
+      updateTestSelectorUI();
+        }
+
+        el.scorecardMarks.textContent = `${score} / ${totalQuestions}`;
+        el.scorecardPercentage.textContent = `${percentage}%`;
+        el.scorecardPercentage.className = `text-2xl sm:text-3xl font-extrabold tabular-nums ${
+          passed ? 'text-emerald-400' : 'text-rose-400'
+        }`;
+
+        el.scorecardBadge.textContent = passed ? 'PASS (≥ 90%)' : 'FAIL (< 90%)';
+        el.scorecardBadge.className = passed
+          ? 'inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+          : 'inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30';
+
+        // Celebratory green banner (PASS >= 90%) vs clear red/amber banner (FAIL < 90%)
+        el.resultActionBanner.classList.remove('hidden');
+        if (passed) {
+          el.resultActionBanner.className =
+            'rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-500/10 border border-emerald-500/30';
+          el.resultBannerText.className = 'text-xs sm:text-sm font-bold text-emerald-300';
+          if (activeTestNumber < 4) {
+            el.resultBannerText.textContent = `Congratulations! You scored ${percentage}% — Test ${activeTestNumber + 1} is now unlocked!`;
+            el.nextTestBtn.classList.remove('hidden');
+          } else {
+            el.resultBannerText.textContent = `Outstanding! You scored ${percentage}% and passed all 4 TradeSikho tests!`;
+            el.nextTestBtn.classList.add('hidden');
+          }
+        } else {
+          el.resultActionBanner.className =
+            'rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-rose-500/10 border border-amber-500/35';
+          el.resultBannerText.className = 'text-xs sm:text-sm font-bold text-amber-300';
+          el.resultBannerText.textContent = `You scored ${percentage}% — You need 90% or higher to unlock the next test!`;
+          el.nextTestBtn.classList.add('hidden');
+        }
+
+        // STRICT CHECK: ONLY show '100% Perfect Score!' if score === totalQuestions
+        el.reviewContainer.innerHTML = '';
+
+        if (totalQuestions > 0 && score === totalQuestions) {
+          el.scorecardSummary.textContent =
+            'Congratulations! You answered every question correctly.';
+          el.reviewContainer.innerHTML = `
+            <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-sm font-semibold text-emerald-300">
+              100% Perfect Score! You solved all ${totalQuestions} questions correctly.
+            </div>
+          `;
+          return;
+        }
+
+        el.scorecardSummary.textContent = passed
+          ? 'You passed the test! Review every question and its explanation below.'
+          : 'Review each question and explanation below to strengthen your concepts.';
+
+        const reviewItems = normalizeReviewItems(result);
+        const heading = document.createElement('h3');
+        heading.className = 'text-sm font-bold text-white';
+        heading.textContent = `Question-by-Question Review (${score} / ${totalQuestions} Correct)`;
+        el.reviewContainer.appendChild(heading);
+
+        reviewItems.forEach((item) => {
+          const card = document.createElement('div');
+          const borderClass = item.isCorrect ? 'border-emerald-500/30' : 'border-rose-500/30';
+          const statusBadge = item.isCorrect
+            ? '<span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Correct</span>'
+            : '<span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-400 border border-rose-500/30">Incorrect</span>';
+
+          card.className = `rounded-xl bg-slate-950 border ${borderClass} p-4 space-y-2 text-xs sm:text-sm`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-400">Question ${item.questionNumber}</span>
+              ${statusBadge}
+            </div>
+            <p class="font-semibold text-white">${escapeHtml(item.question)}</p>
+            <div class="flex flex-wrap gap-4 text-xs">
+              <span class="${item.isCorrect ? 'text-emerald-400' : 'text-rose-400'}">
+                Your Answer: <strong>${escapeHtml(item.yourAnswer)}</strong>
+              </span>
+              ${
+                !item.isCorrect
+                  ? `<span class="text-emerald-400">Right Answer: <strong>${escapeHtml(item.correctAnswer)}</strong></span>`
+                  : ''
+              }
+            </div>
+            ${
+              item.explanation
+                ? `<p class="text-xs text-slate-300 bg-slate-900/90 border border-slate-800 rounded-lg p-3 leading-relaxed">
+                    <strong class="text-cyan-400">Explanation:</strong> ${escapeHtml(item.explanation)}
+                  </p>`
+                : ''
+            }
+          `;
+          el.reviewContainer.appendChild(card);
+        });
+      }
+
+      async function loadPastResults() {
+        try {
+          const res = await fetch(`${API_BASE}/api/test-results`, {
+            headers: Auth.getAuthHeaders(),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const results = Array.isArray(data) ? data : data.results || [];
+
+          if (results.length === 0) {
+            el.pastResultsBody.innerHTML = `
+              <tr>
+                <td colspan="5" class="py-6 text-center text-xs text-slate-500">No past test results yet. Submit your first test above!</td>
+              </tr>
+            `;
+            return;
+          }
+
+          const rowsHtml = results
+            .map((r, idx) => {
+              const testNum = r.testNumber ?? r.test_number;
+              const testLabel =
+                r.testName ||
+                r.test_name ||
+                (testNum && TEST_META[testNum] ? TEST_META[testNum].name : `Test #${idx + 1}`);
+
+              const marks = r.score ?? r.marks ?? 0;
+              const total = r.totalQuestions ?? r.total_questions ?? r.total ?? 0;
+              const pctNum =
+                r.percentage !== undefined
+                  ? Math.round(Number(r.percentage))
+                  : total > 0
+                  ? Math.round((Number(marks) / Number(total)) * 100)
+                  : 0;
+              const pct = `${pctNum}%`;
+              const passed = pctNum >= PASS_PERCENTAGE;
+              if (passed && testNum) {
+                passedTests.add(Number(testNum));
+              }
+              const rawDate = r.createdAt || r.created_at || r.date;
+              const dateStr = rawDate ? new Date(rawDate).toLocaleString('en-IN') : '—';
+
+              return `
+                <tr class="hover:bg-slate-900/60 transition-colors">
+                  <td class="py-3 px-3 font-semibold text-white text-xs sm:text-sm">${escapeHtml(testLabel)}</td>
+                  <td class="py-3 px-3 text-xs sm:text-sm text-slate-300">${escapeHtml(dateStr)}</td>
+                  <td class="py-3 px-3 font-semibold text-white tabular-nums">${escapeHtml(marks)} / ${escapeHtml(total)}</td>
+                  <td class="py-3 px-3 font-semibold tabular-nums">${escapeHtml(pct)}</td>
+                  <td class="py-3 px-3">
+                    <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
+                      passed
+                        ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                        : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                    }">
+                      ${passed ? 'PASS' : 'FAIL'}
+                    </span>
+                  </td>
+                </tr>
+              `;
+            })
+            .join('');
+          el.pastResultsBody.innerHTML = rowsHtml;
+          savePassedTestsToStorage();
+          function applyTestsLanguage(lang) {
+        const sub = document.getElementById('tests-page-subtitle');
+        if (sub) {
+          sub.textContent =
+            lang === 'hinglish'
+              ? 'Apni chart reading, support-resistance, risk management, aur indicators knowledge test karein.'
+              : 'Test your chart reading, support-resistance, risk management, and indicator knowledge.';
+        }
+      }
+
+      window.addEventListener('tradesikho:lang-changed', (e) => {
+        applyTestsLanguage(e.detail?.lang || 'en');
+        if (currentQuestions.length > 0 && !el.quizForm.classList.contains('hidden')) {
+          renderQuestions(currentQuestions);
+        }
+      });
+      applyTestsLanguage(Auth.getLanguage());
+
+      updateTestSelectorUI();
+        } catch (_) {
+          el.pastResultsBody.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-6 text-center text-xs text-slate-500">Could not load past results from ${API_BASE}/api/test-results.</td>
+            </tr>
+          `;
+        }
+      }
+
+      // Difficulty Mode Clicks
+      el.difficultyPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const diff = pill.getAttribute('data-difficulty');
+          const reqTier = Number(pill.getAttribute('data-required-tier') || 0);
+          if (Auth.getPlanTier() < reqTier) {
+            const planMsg =
+              reqTier === 2
+                ? 'Medium difficulty tests require the 2 Months Pro (₹269) or 3 Months Master (₹379) plan!'
+                : 'High difficulty tests require the 3 Months Master (₹379) plan!';
+            Auth.openProModal(planMsg);
+            return;
+          }
+          activeDifficulty = diff;
+          updateDifficultyUI();
+          loadQuestions(activeTestNumber);
+        });
+      });
+
+      // Test Selector Clicks (Enforce 90% Pass Gate)
+      el.selectorBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const num = Number(btn.getAttribute('data-test-number'));
+          if (!isTestUnlocked(num)) {
+            alert(`Score 90%+ in Test ${num - 1} to Unlock ${TEST_META[num].name}!`);
+            return;
+          }
+          const meta = TEST_META[num];
+          if (meta && meta.isPro && !Auth.isProUser()) {
+            Auth.openProModal(`${meta.name} is a Pro test. Unlock TradeSikho Pro for ₹149 (One-Time) to access all 4 tests!`);
+            return;
+          }
+          loadQuestions(num);
+        });
+      });
+
+      el.quizForm.addEventListener('submit', handleSubmitQuiz);
+      el.retryQuestionsBtn.addEventListener('click', () => loadQuestions(activeTestNumber));
+      el.unlockFromErrorBtn.addEventListener('click', () => Auth.openProModal());
+      el.retakeTestBtn.addEventListener('click', () => loadQuestions(activeTestNumber));
+      el.nextTestBtn.addEventListener('click', () => {
+        const nextNum = Math.min(4, activeTestNumber + 1);
+        const meta = TEST_META[nextNum];
+        if (meta && meta.isPro && !Auth.isProUser()) {
+          Auth.openProModal(`${meta.name} is unlocked, and requires TradeSikho Pro (₹149 One-Time) to start!`);
+          return;
+        }
+        loadQuestions(nextNum);
+      });
+      el.refreshResultsBtn.addEventListener('click', loadPastResults);
+
+      window.addEventListener('tradesikho:pro-unlocked', () => {
+        updateDifficultyUI();
+        updateTestSelectorUI();
+        loadQuestions(activeTestNumber);
+      });
+      window.addEventListener('tradesikho:auth-changed', () => {
+        updateDifficultyUI();
+        updateTestSelectorUI();
+        loadPastResults();
+      });
+
+      function applyTestsLanguage(lang) {
+        const sub = document.getElementById('tests-page-subtitle');
+        if (sub) {
+          sub.textContent =
+            lang === 'hinglish'
+              ? 'Apni chart reading, support-resistance, risk management, aur indicators knowledge test karein.'
+              : 'Test your chart reading, support-resistance, risk management, and indicator knowledge.';
+        }
+      }
+
+      window.addEventListener('tradesikho:lang-changed', (e) => {
+        applyTestsLanguage(e.detail?.lang || 'en');
+        if (currentQuestions.length > 0 && !el.quizForm.classList.contains('hidden')) {
+          renderQuestions(currentQuestions);
+        }
+      });
+      applyTestsLanguage(Auth.getLanguage());
+
+      updateDifficultyUI();
+      updateTestSelectorUI();
+      loadQuestions(1);
+      loadPastResults();
+    })();
+  </script>
+</body>
+</html>

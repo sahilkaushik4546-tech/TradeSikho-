@@ -1,0 +1,13 @@
+{
+  "name": "tradesikho-frontend",
+  "version": "1.0.0",
+  "description": "TradeSikho - Beginner-friendly trading learning and multitask practice platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node -c server.js && node -c public/js/config.js && node -c public/js/auth.js && node -c public/js/app.js && node -c public/js/chaptersData.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

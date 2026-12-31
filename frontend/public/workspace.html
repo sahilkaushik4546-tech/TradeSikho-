@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace — TradeSikho</title>
+  <meta name="description" content="Practice candlestick trading on realistic Indian NSE charts (Nifty 50, Reliance, TCS, HDFC Bank) with ₹1,00,000 virtual balance, Blind Replay Mode, AI Trading Tutor, Notes, and Risk Calculator." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Crect x='7' y='16' width='4' height='8' rx='1' fill='%2310b981'/%3E%3Cline x1='9' y1='13' x2='9' y2='26' stroke='%2310b981' stroke-width='1.8'/%3E%3Crect x='14' y='11' width='4' height='9' rx='1' fill='%2334d399'/%3E%3Cline x1='16' y1='8' x2='16' y2='22' stroke='%2334d399' stroke-width='1.8'/%3E%3Crect x='21' y='6' width='4' height='10' rx='1' fill='%2310b981'/%3E%3Cline x1='23' y1='4' x2='23' y2='18' stroke='%2310b981' stroke-width='1.8'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- TradingView Lightweight Charts v4.1.0 -->
+  <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-slide-in {
+      animation: slideInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+  <!-- Navbar -->
+  <header class="border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8m0 0h-5m5 0v5" />
+          </svg>
+        </div>
+        <span class="text-xl font-bold tracking-tight text-white group-hover:text-emerald-400 transition-colors">TradeSikho</span>
+      </a>
+
+      <!-- Virtual Balance Pill + ? Guide Button -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 shadow-inner">
+          <span class="text-xs text-slate-400 font-medium hidden md:inline">Virtual Balance:</span>
+          <span id="virtual-balance" class="text-sm sm:text-base font-bold text-emerald-400 tabular-nums">₹1,00,000</span>
+          <button
+            id="reset-balance-btn"
+            title="Reset virtual balance to ₹1,00,000"
+            class="ml-1 text-[11px] px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+          >
+            Reset
+          </button>
+        </div>
+
+        <button
+          id="open-guide-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 text-xs font-semibold transition-colors shrink-0"
+        >
+          <span class="w-4 h-4 rounded-full bg-cyan-400/20 flex items-center justify-center text-[11px] font-bold">?</span>
+          <span class="hidden sm:inline">Tutorial</span>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm font-medium shrink-0">
+        <a href="/" class="text-slate-300 hover:text-white transition-colors hidden sm:inline">Home</a>
+        <a href="/workspace.html" class="text-emerald-400">Workspace</a>
+        <a href="/tests.html" class="text-slate-300 hover:text-white transition-colors">Tests</a>
+        <a href="/tutorial.html" data-nav-tutorial class="text-slate-300 hover:text-white transition-colors hidden md:inline">Full Tutorial</a>
+        <a href="/web-tutorial.html" class="text-slate-300 hover:text-white transition-colors hidden lg:inline">Web Tutorial</a>
+        <a href="/about.html" class="text-slate-300 hover:text-white transition-colors hidden lg:inline">About</a>
+        <div id="nav-auth-container" class="flex items-center"></div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5">
+    <div class="flex flex-col lg:flex-row gap-5 items-stretch">
+      <!-- LEFT PANEL (68% width on desktop) -->
+      <section class="w-full lg:w-[68%] min-w-0 flex flex-col gap-4">
+        <!-- Chart Card -->
+        <div id="tour-chart-card" class="rounded-2xl bg-slate-900/70 border border-slate-800/90 p-4 shadow-xl shadow-black/20">
+          <!-- Clean Real Chart Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3 border-b border-slate-800/70">
+            <div class="flex flex-wrap items-center gap-2.5 flex-1">
+              <select
+                id="stock-selector"
+                aria-label="Stock Selector"
+                class="rounded-xl bg-slate-950 border border-slate-700/80 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+              >
+                <option value="BLIND">Blind Real Scenario 🎲</option>
+                <option value="^NSEI">Nifty 50</option>
+                <option value="^NSEBANK">Bank Nifty</option>
+                <option value="RELIANCE.NS">Reliance</option>
+                <option value="TCS.NS">TCS</option>
+                <option value="HDFCBANK.NS">HDFC Bank</option>
+                <option value="INFY.NS">Infosys</option>
+                <option value="ICICIBANK.NS">ICICI Bank</option>
+                <option value="SBIN.NS">SBI</option>
+                <option value="TATAMOTORS.NS">Tata Motors</option>
+                <option value="BAJFINANCE.NS">Bajaj Finance</option>
+                <option value="BHARTIARTL.NS">Bharti Airtel</option>
+                <option value="ITC.NS">ITC</option>
+                <option value="LT.NS">L&amp;T</option>
+                <option value="AXISBANK.NS">Axis Bank</option>
+                <option value="KOTAKBANK.NS">Kotak Bank</option>
+                <option value="HINDUNILVR.NS">HUL</option>
+                <option value="MARUTI.NS">Maruti</option>
+                <option value="SUNPHARMA.NS">Sun Pharma</option>
+                <option value="TITAN.NS">Titan</option>
+                <option value="WIPRO.NS">Wipro</option>
+                <option value="ADANIENT.NS">Adani Ent</option>
+                <option value="TATASTEEL.NS">Tata Steel</option>
+              </select>
+
+              <select
+                id="timeframe-selector"
+                aria-label="Timeframe Selector"
+                class="rounded-xl bg-slate-950 border border-slate-700/80 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+              >
+                <option value="15m">15m Intraday</option>
+                <option value="1h">1H Swing</option>
+                <option value="1d">1D Daily</option>
+              </select>
+
+              <button
+                id="load-real-chart-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 disabled:opacity-50 text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-cyan-500/20 transition-all shrink-0"
+              >
+                Load Real Chart
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                id="play-live-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-bold border border-emerald-500/30 transition-colors shrink-0"
+              >
+                ▶ Play Live
+              </button>
+              <button
+                id="next-chart-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors shrink-0"
+              >
+                Next Chart →
+              </button>
+            </div>
+          </div>
+
+          <!-- Chart Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span id="chart-symbol" class="text-sm sm:text-base font-bold text-white">Blind Real Scenario 🎲</span>
+              <span id="chart-pattern-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 font-medium">
+                Loading...
+              </span>
+              <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-blue-400 font-medium">
+                <span class="w-2.5 h-0.5 bg-blue-500 rounded-full"></span>
+                20 EMA
+              </span>
+            </div>
+            <div class="flex items-center gap-4 text-xs sm:text-sm">
+              <div class="text-slate-400">
+                Price:
+                <span id="current-price-display" class="font-bold text-white tabular-nums ml-1">₹0.00</span>
+              </div>
+              <div class="text-slate-400 hidden sm:block">
+                Candles:
+                <span id="candle-count-display" class="font-semibold text-slate-200 tabular-nums ml-1">50 / 55</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Support & Resistance Drawing Toolbar -->
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mr-1">Chart Tools:</span>
+            <button
+              id="mark-support-btn"
+              type="button"
+              class="px-3 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold transition-colors"
+            >
+              + Mark Support (Green Line)
+            </button>
+            <button
+              id="mark-resistance-btn"
+              type="button"
+              class="px-3 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-bold transition-colors"
+            >
+              + Mark Resistance (Amber Line)
+            </button>
+            <button
+              id="clear-lines-btn"
+              type="button"
+              class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-[11px] font-semibold transition-colors"
+            >
+              Clear Lines
+            </button>
+          </div>
+
+          <!-- Candlestick Chart Container -->
+          <div id="chart-container" class="w-full h-[360px] sm:h-[420px] rounded-xl overflow-hidden bg-slate-950 border border-slate-800/80"></div>
+        </div>
+
+        <!-- Guided 3-Step Control Panel -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <!-- Step 1 & Step 2 Wrapper (for Spotlight Step 2) -->
+          <div id="tour-logic-sl-group" class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-3.5 rounded-2xl">
+          <!-- Step 1: Why Trade? (Logic) -->
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 hover:border-emerald-500/40 p-4 shadow-lg shadow-black/20 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold flex items-center justify-center shadow-sm shadow-emerald-500/20">
+                    1
+                  </span>
+                  <h2 class="text-xs sm:text-sm font-bold text-white">Why Trade? (Logic)</h2>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              </div>
+
+              <select
+                id="trade-logic"
+                aria-label="Trade Logic"
+                class="w-full rounded-xl bg-slate-950 border border-slate-700/90 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+              >
+                <option value="Support Bounce">Support Bounce (Floor se upar)</option>
+                <option value="Resistance Breakout">Resistance Breakout (Ceiling todna)</option>
+                <option value="Trendline">Trendline (Trend ke saath)</option>
+                <option value="Moving Average">Moving Average (20 EMA support)</option>
+              </select>
+            </div>
+
+            <p id="logic-explanation" class="mt-2.5 text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+              Price neeche ek strong floor (support) se takra kar wapas upar bounce kar raha hai.
+            </p>
+          </div>
+
+          <!-- Step 2: Risk Safety (Stop-Loss & Qty) -->
+          <div class="rounded-2xl bg-slate-900/75 border border-slate-800/90 hover:border-cyan-500/40 p-4 shadow-lg shadow-black/20 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-cyan-500/15 border border-cyan-500/40 text-cyan-400 text-xs font-extrabold flex items-center justify-center shadow-sm shadow-cyan-500/20">
+                    2
+                  </span>
+                  <h2 class="text-xs sm:text-sm font-bold text-white">Risk Safety (SL &amp; Qty)</h2>
+                </div>
+                <button
+                  id="auto-sl-btn"
+                  type="button"
+                  title="Automatically set a safe ~1.5% Stop-Loss"
+                  class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 transition-colors"
+                >
+                  Auto Safe SL
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="stop-loss-input" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                    Stop-Loss (₹)
+                  </label>
+                  <input
+                    id="stop-loss-input"
+                    type="number"
+                    step="0.5"
+                    placeholder="e.g. 21950"
+                    class="w-full rounded-xl bg-slate-950 border border-slate-700/90 px-3 py-2 text-xs sm:text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500"
+                  />
+                </div>
+                <div>
+                  <label for="quantity-input" class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                    Quantity
+                  </label>
+                  <input
+                    id="quantity-input"
+                    type="number"
+                    min="1"
+                    value="10"
+                    class="w-full rounded-xl bg-slate-950 border border-slate-700/90 px-3 py-2 text-xs sm:text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p id="auto-sl-hint" class="mt-2.5 text-[11px] text-slate-400">
+              Tip: Use <span class="text-cyan-300 font-medium">Auto Safe SL</span> to protect your virtual balance.
+            </p>
+          </div>
+          </div>
+
+          <!-- Step 3: Take Action -->
+          <div id="tour-buy-sell-card" class="rounded-2xl bg-slate-900/75 border border-slate-800/90 hover:border-amber-500/40 p-4 shadow-lg shadow-black/20 transition-colors flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-400 text-xs font-extrabold flex items-center justify-center shadow-sm shadow-amber-500/20">
+                  3
+                </span>
+                <h2 class="text-xs sm:text-sm font-bold text-white">Take Action</h2>
+              </div>
+              <span class="text-[10px] text-slate-400 font-medium">Predict Next Move</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 my-auto">
+              <button
+                id="buy-btn"
+                type="button"
+                class="px-3 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-50 disabled:cursor-not-allowed text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-0.5 transition-all"
+              >
+                BUY (UP) ↑
+              </button>
+              <button
+                id="sell-btn"
+                type="button"
+                class="px-3 py-3 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-rose-500/25 hover:shadow-rose-500/40 hover:-translate-y-0.5 transition-all"
+              >
+                SELL (DOWN) ↓
+              </button>
+            </div>
+
+            <p class="mt-2.5 text-[11px] text-slate-400 text-center">
+              Live candles keep moving; track P&amp;L &amp; close anytime
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Active Position Card (shown while a trade is open) -->
+        <div
+          id="active-position-card"
+          class="hidden rounded-2xl bg-slate-900/90 border border-blue-500/40 p-4 sm:p-5 shadow-xl shadow-blue-500/10 animate-slide-in"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Live Active Position</span>
+              <span id="active-direction-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+            <button
+              id="close-trade-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/20 transition-all"
+            >
+              Close Trade &amp; Book P&amp;L
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 text-xs">
+            <div>
+              <span class="text-slate-400 block">Entry Price</span>
+              <span id="active-entry-price" class="text-sm sm:text-base font-bold text-blue-400 tabular-nums">₹0.00</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Current Live Price</span>
+              <span id="active-live-price" class="text-sm sm:text-base font-bold text-white tabular-nums">₹0.00</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Live Floating P&amp;L</span>
+              <span id="active-floating-pnl" class="text-sm sm:text-base font-extrabold text-emerald-400 tabular-nums">+₹0</span>
+            </div>
+            <div>
+              <span class="text-slate-400 block">Stop-Loss</span>
+              <span id="active-sl-price" class="text-sm sm:text-base font-bold text-rose-400 tabular-nums">₹0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trade Feedback Box -->
+        <div
+          id="trade-feedback-box"
+          class="rounded-2xl bg-slate-900/70 border border-slate-800/90 p-4 sm:p-5 shadow-xl shadow-black/20"
+        >
+          <div id="feedback-empty" class="flex items-center gap-3 text-sm text-slate-400">
+            <div class="w-9 h-9 rounded-xl bg-slate-800/80 flex items-center justify-center text-cyan-400 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-200">Ready for your trade decision</p>
+              <p class="text-xs text-slate-400 mt-0.5">
+                Follow Steps 1 → 2 → 3 above, then click <span class="text-emerald-400 font-semibold">BUY (UP)</span> or <span class="text-rose-400 font-semibold">SELL (DOWN)</span> to watch the real market move.
+              </p>
+            </div>
+          </div>
+
+          <div id="feedback-result" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span id="feedback-badge" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
+                <span id="feedback-sl-status" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300"></span>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-400 block">Trade P&amp;L</span>
+                <span id="feedback-pnl" class="text-lg sm:text-xl font-extrabold tabular-nums"></span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-800/80 text-xs">
+              <div>
+                <span class="text-slate-400 block">Direction</span>
+                <span id="feedback-direction" class="font-semibold text-white"></span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Entry Price</span>
+                <span id="feedback-entry" class="font-semibold text-white tabular-nums"></span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Exit Price</span>
+                <span id="feedback-exit" class="font-semibold text-white tabular-nums"></span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">Logic Used</span>
+                <span id="feedback-logic" class="font-semibold text-cyan-300"></span>
+              </div>
+            </div>
+
+            <div id="feedback-replay-reveal" class="hidden rounded-xl bg-cyan-500/10 border border-cyan-500/30 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-cyan-300"></div>
+
+            <p id="feedback-explanation" class="text-sm text-slate-300 leading-relaxed bg-slate-950/70 border border-slate-800 rounded-xl p-3.5"></p>
+          </div>
+        </div>
+
+        <!-- Golden Rule: Practice Before Real Money Advisory Card -->
+        <div id="golden-rule-card" class="rounded-2xl bg-gradient-to-br from-amber-950/35 via-slate-900/90 to-emerald-950/25 border border-amber-500/40 p-4 sm:p-5 shadow-lg shadow-amber-500/10">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <h3
+                class="text-sm sm:text-base font-extrabold text-amber-300 leading-snug"
+                data-en="Golden Rule: Master Virtual Practice Before Risking Real Money"
+                data-hi="Golden Rule: Asli Paisa Lagane Se Pehle Virtual Practice Mein Pakke Banein"
+              >
+                Golden Rule: Master Virtual Practice Before Risking Real Money
+              </h3>
+              <p
+                class="text-xs text-slate-200 leading-relaxed"
+                data-en="Do not invest real money in the live stock market until you complete at least 30 consecutive virtual trades following strict Risk Management (max 2% Stop-Loss per trade) with overall profitability, and pass all 4 mastery tests with 90%+."
+                data-hi="Jab tak aap virtual trading mein lagatar 30 trades tak strict Risk Management (2% Stop-Loss) follow karke profitable nahi hote aur saare 4 tests 90%+ se pass nahi karte, tab tak real stock market mein apna paisa na lagayein."
+              >
+                Do not invest real money in the live stock market until you complete at least 30 consecutive virtual trades following strict Risk Management (max 2% Stop-Loss per trade) with overall profitability, and pass all 4 mastery tests with 90%+.
+              </p>
+              <div class="rounded-xl bg-slate-950/75 border border-emerald-500/25 p-3">
+                <p
+                  class="text-[11px] sm:text-xs text-slate-300 leading-relaxed"
+                  data-en="Important Reality Check: This website is strictly for learning and risk-free simulation. When you eventually step into the live market with real capital, remember that live trading involves real emotions (fear &amp; greed), slippage, brokerage taxes, and unavoidable small losses—losing small amounts is a normal part of trading, which is why strict Stop-Loss discipline is essential to protect your capital."
+                  data-hi="Asli Market Ki Sacchai: Yeh website sirf aur sirf sikhne aur bina risk practice karne ke liye hai. Jab aap real paisa lekar live market mein utrenge, toh wahan asli emotions (dar aur lalach), brokerage charges, aur thoda-bahut loss bhi jhelna padega—chhote losses trading ka hissa hain, isliye hamesha Stop-Loss lagakar apni capital ko bachana sabse zaroori hai."
+                >
+                  Important Reality Check: This website is strictly for learning and risk-free simulation. When you eventually step into the live market with real capital, remember that live trading involves real emotions (fear &amp; greed), slippage, brokerage taxes, and unavoidable small losses—losing small amounts is a normal part of trading, which is why strict Stop-Loss discipline is essential to protect your capital.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact My Trade Stats & Mistake Tracker Card -->
+        <div class="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-4 shadow-lg shadow-black/20">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs sm:text-sm font-bold text-slate-200 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              My Trade Stats &amp; Mistake Tracker
+            </h2>
+            <span id="stats-sync-status" class="text-[11px] text-slate-500">Synced</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 px-3 py-2.5">
+              <span class="text-[11px] text-slate-400 block">Total Trades</span>
+              <span id="stats-total-trades" class="text-base sm:text-lg font-extrabold text-white tabular-nums">0</span>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 px-3 py-2.5">
+              <span class="text-[11px] text-slate-400 block">Win Rate</span>
+              <span id="stats-win-rate" class="text-base sm:text-lg font-extrabold text-emerald-400 tabular-nums">0%</span>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 px-3 py-2.5">
+              <span class="text-[11px] text-slate-400 block">Best Strategy</span>
+              <span id="stats-best-strategy" class="text-xs sm:text-sm font-bold text-emerald-300 block mt-0.5 truncate">—</span>
+            </div>
+            <div class="rounded-xl bg-slate-950/80 border border-slate-800/80 px-3 py-2.5">
+              <span class="text-[11px] text-slate-400 block">Needs Work</span>
+              <span id="stats-worst-strategy" class="text-xs sm:text-sm font-bold text-rose-300 block mt-0.5 truncate">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL (32% width on desktop - Multitask Workspace) -->
+      <aside id="tour-right-panel" class="w-full lg:w-[32%] min-w-0 flex flex-col rounded-2xl bg-slate-900/70 border border-slate-800/90 shadow-xl shadow-black/20 overflow-hidden min-h-[600px]">
+        <!-- Tab Switcher -->
+        <div class="grid grid-cols-4 border-b border-slate-800 bg-slate-950/60 p-1.5 gap-1">
+          <button
+            type="button"
+            data-tab="chat"
+            class="tab-btn active px-1.5 py-2 rounded-xl text-[11px] font-semibold transition-all bg-slate-800 text-emerald-400 shadow-sm truncate"
+          >
+            AI Tutor
+          </button>
+          <button
+            type="button"
+            data-tab="notes"
+            class="tab-btn px-1.5 py-2 rounded-xl text-[11px] font-semibold transition-all text-slate-400 hover:text-white truncate"
+          >
+            Notes
+          </button>
+          <button
+            type="button"
+            data-tab="calculator"
+            class="tab-btn px-1.5 py-2 rounded-xl text-[11px] font-semibold transition-all text-slate-400 hover:text-white truncate"
+          >
+            Risk Calc
+          </button>
+          <button
+            type="button"
+            data-tab="movers"
+            class="tab-btn px-1.5 py-2 rounded-xl text-[11px] font-semibold transition-all text-slate-400 hover:text-white truncate"
+          >
+            Movers
+          </button>
+        </div>
+
+        <!-- Tab 1: AI Tutor Chat -->
+        <div id="tab-chat" class="tab-panel flex-1 flex flex-col p-4 h-full">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-white">AI Trading Tutor</h3>
+              <p id="ai-tutor-subtitle" class="text-[11px] text-slate-400">English beginner-friendly help</p>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">
+              Online
+            </span>
+          </div>
+
+          <!-- Clickable Beginner Question Chips -->
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <button
+              type="button"
+              class="chat-chip text-[11px] px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition-colors"
+            >
+              What is Support?
+            </button>
+            <button
+              type="button"
+              class="chat-chip text-[11px] px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition-colors"
+            >
+              Where to put Stop-Loss?
+            </button>
+            <button
+              type="button"
+              class="chat-chip text-[11px] px-2.5 py-1 rounded-full bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition-colors"
+            >
+              How to spot a Breakout?
+            </button>
+          </div>
+
+          <!-- Chat Messages -->
+          <div
+            id="chat-messages"
+            class="flex-1 overflow-y-auto custom-scrollbar space-y-3 pr-1 mb-3 min-h-[280px] max-h-[460px]"
+          >
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 leading-relaxed">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">TradeSikho AI</span>
+              <p id="ai-welcome-text">Hello! I am your Trading Tutor. Ask any doubt while reading the chart—like Support, Resistance, or Stop-Loss—below or click the chips above!</p>
+            </div>
+          </div>
+
+          <!-- Chat Input -->
+          <form id="chat-form" class="flex items-center gap-2 pt-2 border-t border-slate-800">
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Ask a trading question..."
+              class="flex-1 rounded-xl bg-slate-950 border border-slate-700/90 px-3 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+            />
+            <button
+              type="submit"
+              class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shrink-0"
+            >
+              Send
+            </button>
+          </form>
+        </div>
+
+        <!-- Tab 2: Quick Notes -->
+        <div id="tab-notes" class="tab-panel hidden flex-1 flex flex-col p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-white">Quick Study Notes</h3>
+              <p class="text-[11px] text-slate-400">Auto-saved &amp; synced</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="notes-status" class="text-[11px] text-emerald-400 font-medium">Saved</span>
+              <button
+                id="clear-notes-btn"
+                type="button"
+                class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="quick-notes-textarea"
+            placeholder="Write your chart observations, mistakes to avoid, or setups here...&#10;&#10;Example:&#10;- Wait for candle close above resistance before buying.&#10;- Never risk more than 1-2% per trade."
+            class="flex-1 w-full min-h-[360px] rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs sm:text-sm text-slate-200 placeholder-slate-600 leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 custom-scrollbar"
+          ></textarea>
+        </div>
+
+        <!-- Tab 3: Risk Calculator -->
+        <div id="tab-calculator" class="tab-panel hidden flex-1 flex flex-col p-4 space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-white">Position Size &amp; Risk Calculator</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Calculate safe quantity before entering any trade</p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label for="calc-capital" class="block text-xs font-medium text-slate-300 mb-1">
+                Total Capital (₹)
+              </label>
+              <input
+                id="calc-capital"
+                type="number"
+                min="1"
+                value="100000"
+                class="w-full rounded-xl bg-slate-950 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+              />
+            </div>
+
+            <div>
+              <label for="calc-risk-pct" class="block text-xs font-medium text-slate-300 mb-1">
+                Risk per Trade (%)
+              </label>
+              <input
+                id="calc-risk-pct"
+                type="number"
+                min="0.1"
+                max="100"
+                step="0.1"
+                value="1"
+                class="w-full rounded-xl bg-slate-950 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+              />
+            </div>
+
+            <div>
+              <label for="calc-sl-points" class="block text-xs font-medium text-slate-300 mb-1">
+                Stop-Loss Distance (Points / ₹ per unit)
+              </label>
+              <input
+                id="calc-sl-points"
+                type="number"
+                min="0.1"
+                step="0.5"
+                value="50"
+                class="w-full rounded-xl bg-slate-950 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500"
+              />
+            </div>
+          </div>
+
+          <!-- Calculator Result Box -->
+          <div class="rounded-xl bg-slate-950 border border-emerald-500/30 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-400">Max Risk Amount</span>
+              <span id="calc-risk-amount" class="text-sm font-bold text-amber-400 tabular-nums">₹1,000</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+              <span class="text-xs font-semibold text-slate-200">Safe Quantity</span>
+              <span id="calc-safe-qty" class="text-2xl font-extrabold text-emerald-400 tabular-nums">20</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed pt-1">
+              Tip: Beginners should keep Risk % between <span class="text-slate-200 font-semibold">1% and 2%</span> so a few losing trades never wipe out your capital.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 4: Market Movers (Gainers & Losers) -->
+        <div id="tab-movers" class="tab-panel hidden flex-1 flex flex-col p-4 space-y-4 overflow-y-auto custom-scrollbar max-h-[600px]">
+          <div>
+            <h3 class="text-sm font-bold text-white">Market Movers (Gainers &amp; Losers)</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Click Practice Chart to load any trending stock</p>
+          </div>
+
+          <!-- Top Gainers -->
+          <div class="space-y-2">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Top Gainers
+            </h4>
+            <div id="movers-gainers-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Top Losers -->
+          <div class="space-y-2 pt-2 border-t border-slate-800/80">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+              Top Losers
+            </h4>
+            <div id="movers-losers-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Interactive Spotlight Walkthrough Tutorial -->
+  <div id="spotlight-overlay" class="hidden fixed inset-0 z-50" style="background: rgba(0, 0, 0, 0.75);">
+    <!-- Glowing Highlight Ring positioned dynamically over the target element -->
+    <div
+      id="spotlight-highlight"
+      class="fixed pointer-events-none rounded-2xl border-2 border-emerald-400 transition-all duration-300"
+      style="box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22), 0 0 28px rgba(16, 185, 129, 0.45);"
+    ></div>
+
+    <!-- Floating Tooltip Card -->
+    <div
+      id="spotlight-tooltip"
+      class="fixed z-[60] w-[320px] sm:w-[360px] rounded-2xl bg-slate-900 border border-emerald-500/40 p-5 shadow-2xl shadow-black/80 space-y-3.5 transition-all duration-300"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span id="spotlight-step-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          Step 1 of 4
+        </span>
+        <button
+          id="spotlight-skip-btn"
+          type="button"
+          class="text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+        >
+          Skip
+        </button>
+      </div>
+
+      <h3 id="spotlight-title" class="text-base font-extrabold text-white">Chart &amp; 20 EMA</h3>
+      <p id="spotlight-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+        <div id="spotlight-dots" class="flex items-center gap-1.5"></div>
+        <button
+          id="spotlight-next-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition-all"
+        >
+          Next →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-5 mt-4">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 text-center">
+      <p class="text-xs sm:text-sm text-slate-400">
+        Disclaimer: Strictly for educational and virtual practice purposes only. Not SEBI-registered financial advice. Real market trading involves financial risk.
+        <button type="button" class="open-terms-btn ml-2 text-emerald-400 hover:text-emerald-300 underline font-semibold">Terms &amp; Disclaimer</button>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
